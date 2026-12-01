@@ -1,4 +1,5 @@
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
 import 'package:evently/features/on_boarding_view/presenter/widgets/custom_switch_button.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  new({super.key});
+  const WelcomeScreen({super.key});
 
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
@@ -37,18 +38,18 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
               Assets.images.beingCreative.image(),
               Text(
-                "Personalize Your Experience",
+                AppLocalizations.of(context)!.welcomeHeader,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(
-                "Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.",
+                AppLocalizations.of(context)!.welcomeDesc,
                 style: Theme.of(context).textTheme.bodyLarge
                     ?.copyWith(letterSpacing: 0),
               ),
               Row(
                 children: [
                   Text(
-                    "Language",
+                    AppLocalizations.of(context)!.language,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   Spacer(),
@@ -60,7 +61,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     },
                     isSelected: isEnglish,
                     child: Text(
-                      "English",
+                      AppLocalizations.of(context)!.english,
                       style: Theme.of(context).textTheme.bodyMedium
                           ?.copyWith(color: AppColors.white),
                     ),
@@ -74,7 +75,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     },
                     isSelected: !isEnglish,
                     child: Text(
-                      "Arabic",
+                      AppLocalizations.of(context)!.arabic,
                       style: Theme.of(context).textTheme.bodyMedium
                           ?.copyWith(color: AppColors.lightMain),
                     ),
@@ -83,7 +84,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
               Row(
                 children: [
-                  Text("Theme", style: Theme.of(context).textTheme.titleMedium),
+                  Text(AppLocalizations.of(context)!.theme, style: Theme.of(context).textTheme.titleMedium),
                   Spacer(),
                   CustomSwitchButton(
                     onTap: () {
@@ -106,7 +107,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ],
               ),
-              AppElevatedButton(title: "Let’s start", onTap: () {}),
+              AppElevatedButton(title: AppLocalizations.of(context)!.letsStart, onTap: () {}),
             ],
           ),
         ),

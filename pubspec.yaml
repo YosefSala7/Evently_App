@@ -73,11 +73,12 @@ dependencies:
   flutter_svg: ^2.3.2
   flutter_bounceable: ^1.2.0
   flutter_gen: ^5.15.0
-  shared_preferences: 
+  shared_preferences: ^2.5.6 
 
   flutter_localizations:
     sdk: flutter
-
+  intl: any
+  provider: ^6.1.5+1
 
 dev_dependencies:
   build_runner: ^2.12.0
