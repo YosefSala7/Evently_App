@@ -1,3 +1,4 @@
+import 'package:evently/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 
@@ -5,10 +6,12 @@ class CustomSwitchButton extends StatelessWidget {
   new({
     super.key,
     required this.onTap,
-    required this.child,
+    this.text,
+    this.icon,
     required this.isSelected,
   });
-  Widget child;
+  String? text;
+  Image? icon;
   Function onTap;
   bool isSelected;
   @override
@@ -18,17 +21,34 @@ class CustomSwitchButton extends StatelessWidget {
         onTap();
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16,vertical: 4),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         width: 85,
         height: 35,
         alignment: .center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           color: isSelected
-              ? Theme.of(context).colorScheme.primary
-              : Theme.of(context).colorScheme.onPrimary,
+              ? AppColors.main(context)
+              : AppColors.white,
         ),
-        child: child,
+        child: icon != null
+            ? ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  isSelected
+                      ? AppColors.white
+                      : AppColors.main(context),
+                  BlendMode.srcIn,
+                ),
+                child: icon!,
+              )
+            : Text(
+                text ?? "",
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: isSelected
+                      ? AppColors.white
+                      : AppColors.main(context),
+                ),
+              ),
       ),
     );
   }

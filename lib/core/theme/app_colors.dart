@@ -1,4 +1,6 @@
+import 'package:evently/core/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 abstract class AppColors {
   // Shared Colors
@@ -21,4 +23,35 @@ abstract class AppColors {
   static const Color darkBackground = Color(0xFF000F30);
   static const Color darkInputs = Color(0xFF001440);
   static const Color darkStroke = Color(0xFF002D8F);
+
+  // Theme Based Colors
+  static Color main(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkMain
+      : lightMain;
+
+  static Color mainText(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkMainText
+      : lightMainText;
+
+  static Color secText(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkSecText
+      : lightSecText;
+
+  static Color background(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkBackground
+      : lightBackground;
+
+  static Color inputs(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkInputs
+      : lightInputs;
+
+  static Color stroke(BuildContext context) =>
+      Provider.of<SettingsProvider>(context).isDarkMode()
+      ? darkStroke
+      : lightStroke;
 }
