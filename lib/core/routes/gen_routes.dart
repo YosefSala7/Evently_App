@@ -8,18 +8,18 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     case AppRoutes.initRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) => const SplashScreen(),
+        builder: (_) =>  SplashScreen(),
       );
     case AppRoutes.onBoardingRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) => const WelcomeScreen(),
+        builder: (_) =>  WelcomeScreen(),
       );
     
     default:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) => const SplashScreen(),
+        builder: (_) => SplashScreen(),
       );
   }
 }

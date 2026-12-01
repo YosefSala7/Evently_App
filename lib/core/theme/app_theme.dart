@@ -42,7 +42,7 @@ abstract class AppTheme {
         fontFamily: "Poppins",
         fontSize: 18,
         fontWeight: FontWeight.w600,
-        color: AppColors.lightMainText,
+        color: AppColors.lightMain,
       ),
       bodyLarge: TextStyle(
         fontFamily: "Poppins",

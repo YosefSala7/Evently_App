@@ -11,6 +11,19 @@
 
 import 'package:flutter/widgets.dart';
 
+class $AssetsIconsGen {
+  const $AssetsIconsGen();
+
+  /// File path: assets/icons/moon.png
+  AssetGenImage get moon => const AssetGenImage('assets/icons/moon.png');
+
+  /// File path: assets/icons/sun.png
+  AssetGenImage get sun => const AssetGenImage('assets/icons/sun.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [moon, sun];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -26,6 +39,7 @@ class $AssetsImagesGen {
 }
 
 abstract final class Assets {
+  static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 
