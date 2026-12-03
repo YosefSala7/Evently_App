@@ -1,4 +1,8 @@
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/features/auth/sign_in_view.dart';
+import 'package:evently/features/auth/sign_up_view.dart';
+import 'package:evently/features/layout/layout_view.dart';
+import 'package:evently/features/on_boarding_view/presenter/screens/on_boarding_screen.dart';
 import 'package:evently/features/on_boarding_view/presenter/screens/welcome_screen.dart';
 import 'package:evently/features/splash_view/presenter/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +17,28 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     case AppRoutes.onBoardingRoute:
       return MaterialPageRoute(
         settings: settings,
+        builder: (_) =>  OnBoardingScreen(),
+      );
+    case AppRoutes.welcomeScreenRoute:
+      return MaterialPageRoute(
+        settings: settings,
         builder: (_) =>  WelcomeScreen(),
       );
-    
+    case AppRoutes.layoutRoute:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) =>  LayoutView(),
+      );
+    case AppRoutes.signInRoute:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) =>  SignInView(),
+      );
+    case AppRoutes.signUpRoute:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) =>  SignUpView(),
+      );
     default:
       return MaterialPageRoute(
         settings: settings,
