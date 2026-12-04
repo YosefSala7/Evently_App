@@ -1,5 +1,6 @@
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
+import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
@@ -28,7 +29,10 @@ class SignInView extends StatelessWidget {
             children: [
               Assets.images.evently
                   .image(width: MediaQuery.widthOf(context) * 0.4)
-                  .darkModeWidget(settignProvider.isDarkMode()),
+                  .darkModeWidget(
+                    isDarkMode: settignProvider.isDarkMode(),
+                    color: AppColors.darkMain,
+                  ),
               Column(
                 spacing: 16,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +56,12 @@ class SignInView extends StatelessWidget {
                         isPassword: true,
                       ),
                       Bounceable(
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.forgetPassRoute,
+                          );
+                        },
                         child: Text(
                           "Forget Password?",
                           style: Theme.of(context).textTheme.bodyMedium
@@ -69,7 +78,7 @@ class SignInView extends StatelessWidget {
                   ),
                 ],
               ),
-              AppElevatedButton(onTap: () {}, title: 'Sign In'),
+              AppElevatedButton(onTap: () {}, title: 'Login'),
               Column(
                 spacing: 24,
                 children: [
@@ -81,7 +90,10 @@ class SignInView extends StatelessWidget {
                         WidgetSpan(
                           child: Bounceable(
                             onTap: () {
-                              Navigator.pushNamed(context, '/sign_up');
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.signUpRoute,
+                              );
                             },
                             child: Text(
                               'Sign Up',
@@ -123,7 +135,7 @@ class SignInView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  GoogleAppButton(onTap: () {},),
+                  GoogleAppButton(onTap: () {}),
                 ],
               ),
             ],

@@ -2,6 +2,7 @@ import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/theme/app_theme.dart';
 import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
@@ -35,11 +36,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: Assets.images.evently
                       .image(width: MediaQuery.widthOf(context) * 0.4)
-                      .darkModeWidget(settingsProvider.isDarkMode()),
+                      .darkModeWidget(isDarkMode: settingsProvider.isDarkMode(), color: AppColors.darkMain),
                 ),
               ),
               Assets.images.beingCreative.image().darkModeWidget(
-                settingsProvider.isDarkMode(),
+                isDarkMode: settingsProvider.isDarkMode(),color: AppColors.darkMain
               ),
               Text(
                 AppLocalizations.of(context)!.welcomeHeader,

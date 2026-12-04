@@ -1,6 +1,7 @@
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/utils/shared_prefs_storage.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Assets.images.evently.image().darkModeWidget(
-              settingsProvider.isDarkMode(),
+              isDarkMode: settingsProvider.isDarkMode(),color: AppColors.darkMain
             ),
           ],
         ),

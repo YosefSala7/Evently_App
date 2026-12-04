@@ -75,7 +75,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         : const SizedBox(width: 65),
                     Assets.images.evently
                         .image(width: MediaQuery.widthOf(context) * 0.4)
-                        .darkModeWidget(settingsProvider.isDarkMode()),
+                        .darkModeWidget(isDarkMode: settingsProvider.isDarkMode(), color: AppColors.darkMain),
                     Bounceable(
                       onTap: () {
                         SharedPrefsStorage.saveBool('isFirstTime', false);
@@ -128,7 +128,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                 spacing: 15,
                                 children: [
                                   onBoardingList[index].img.darkModeWidget(
-                                    settingsProvider.isDarkMode(),
+                                    isDarkMode: settingsProvider.isDarkMode(),color: AppColors.darkMain
                                   ),
                                   Spacer(),
                                   Text(

@@ -49,12 +49,16 @@ class $AssetsImagesGen {
   AssetGenImage get beingCreative =>
       const AssetGenImage('assets/images/being-creative.png');
 
+  /// File path: assets/images/change-setting.png
+  AssetGenImage get changeSetting =>
+      const AssetGenImage('assets/images/change-setting.png');
+
   /// Directory path: assets/images/on_boarding
   $AssetsImagesOnBoardingGen get onBoarding =>
       const $AssetsImagesOnBoardingGen();
 
   /// List of all assets
-  List<AssetGenImage> get values => [evently, beingCreative];
+  List<AssetGenImage> get values => [evently, beingCreative, changeSetting];
 }
 
 class $AssetsImagesOnBoardingGen {

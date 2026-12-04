@@ -1,4 +1,5 @@
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/modules/auth/forgot_password.dart';
 import 'package:evently/modules/auth/sign_in_view.dart';
 import 'package:evently/modules/auth/sign_up_view.dart';
 import 'package:evently/modules/layout/layout_view.dart';
@@ -12,32 +13,37 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     case AppRoutes.initRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  SplashScreen(),
+        builder: (_) => SplashScreen(),
       );
     case AppRoutes.onBoardingRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  OnBoardingScreen(),
+        builder: (_) => OnBoardingScreen(),
       );
     case AppRoutes.welcomeScreenRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  WelcomeScreen(),
+        builder: (_) => WelcomeScreen(),
       );
     case AppRoutes.layoutRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  LayoutView(),
+        builder: (_) => LayoutView(),
       );
     case AppRoutes.signInRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  SignInView(),
+        builder: (_) => SignInView(),
       );
     case AppRoutes.signUpRoute:
       return MaterialPageRoute(
         settings: settings,
-        builder: (_) =>  SignUpView(),
+        builder: (_) => SignUpView(),
+      );
+    case AppRoutes.forgetPassRoute:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => ForgotPassword(),
       );
     default:
       return MaterialPageRoute(
