@@ -20,14 +20,23 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow-left.svg
   SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow-left.svg');
 
+  /// File path: assets/icons/google.png
+  AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
+
+  /// File path: assets/icons/lock.png
+  AssetGenImage get lock => const AssetGenImage('assets/icons/lock.png');
+
   /// File path: assets/icons/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/icons/moon.png');
+
+  /// File path: assets/icons/sms.png
+  AssetGenImage get sms => const AssetGenImage('assets/icons/sms.png');
 
   /// File path: assets/icons/sun.png
   AssetGenImage get sun => const AssetGenImage('assets/icons/sun.png');
 
   /// List of all assets
-  List<dynamic> get values => [arrowLeft, moon, sun];
+  List<dynamic> get values => [arrowLeft, google, lock, moon, sms, sun];
 }
 
 class $AssetsImagesGen {

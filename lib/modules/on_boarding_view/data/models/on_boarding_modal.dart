@@ -1,4 +1,3 @@
-import 'package:evently/core/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
 class OnBoardingModal {

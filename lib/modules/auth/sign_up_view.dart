@@ -1,3 +1,4 @@
+import 'package:evently/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 
 class SignUpView extends StatelessWidget {
@@ -5,6 +6,15 @@ class SignUpView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            Navigator.pushNamed(context, AppRoutes.signInRoute);
+          },
+          child: const Text('Go to Sign In'),
+        ),
+      ),
+    );
   }
 }
