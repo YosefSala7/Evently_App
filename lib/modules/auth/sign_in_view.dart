@@ -78,7 +78,9 @@ class SignInView extends StatelessWidget {
                   ),
                 ],
               ),
-              AppElevatedButton(onTap: () {}, title: 'Login'),
+              AppElevatedButton(onTap: () {
+                Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
+              }, title: 'Login'),
               Column(
                 spacing: 24,
                 children: [
