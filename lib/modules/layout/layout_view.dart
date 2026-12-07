@@ -1,5 +1,7 @@
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/theme/app_colors.dart';
+import 'package:evently/modules/home/presenter/screens/home_view.dart';
 import 'package:flutter/material.dart';
 
 class LayoutView extends StatefulWidget {
@@ -10,7 +12,7 @@ class LayoutView extends StatefulWidget {
 
 class _LayoutViewState extends State<LayoutView> {
   List<Widget> list = [
-    Center(child: Text("Home")),
+    HomeView(),
     Center(child: Text("Favorite")),
     Center(child: Text("Profile")),
   ];
@@ -18,11 +20,26 @@ class _LayoutViewState extends State<LayoutView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-        elevation: 1,
-        onPressed: () {},
-        child: Icon(Icons.add),
+      floatingActionButton: Container(
+          decoration: BoxDecoration(
+    shape: BoxShape.circle,
+    boxShadow: [
+      BoxShadow(
+        color: AppColors.main(context).withValues(alpha: 0.5),
+        blurRadius: 12,
+        spreadRadius: 0,
+        offset: Offset(0, 4),
+      ),
+    ],
+  ),
+        child: FloatingActionButton(
+          
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+          elevation: 0,
+        
+          onPressed: () {},
+          child: Icon(Icons.add),
+        ),
       ),
       body: list[selectedIndex],
       bottomNavigationBar: ClipRRect(
@@ -48,7 +65,7 @@ class _LayoutViewState extends State<LayoutView> {
                 width: 24,
                 color: AppColors.main(context),
               ),
-              label: "Home",
+              label: AppLocalizations.of(context)?.home,
             ),
             BottomNavigationBarItem(
               icon: Assets.icons.favoriteOutlined.image(width: 24),
@@ -56,7 +73,7 @@ class _LayoutViewState extends State<LayoutView> {
                 width: 24,
                 color: AppColors.main(context),
               ),
-              label: "Favorite",
+              label: AppLocalizations.of(context)?.favourite,
             ),
             BottomNavigationBarItem(
               icon: Assets.icons.profileOutlined.image(width: 24),
@@ -64,7 +81,7 @@ class _LayoutViewState extends State<LayoutView> {
                 width: 24,
                 color: AppColors.main(context),
               ),
-              label: "Profile",
+              label: AppLocalizations.of(context)?.profile,
             ),
           ],
         ),

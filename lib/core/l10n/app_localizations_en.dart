@@ -69,4 +69,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skip => 'Skip';
+
+  @override
+  String get welcome_back => 'Welcome Back ✨';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get en => 'EN';
+
+  @override
+  String get ar => 'AR';
 }
