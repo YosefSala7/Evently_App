@@ -17,11 +17,43 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/all_category.png
+  AssetGenImage get allCategory =>
+      const AssetGenImage('assets/icons/all_category.png');
+
+  /// File path: assets/icons/all_category_outlined.png
+  AssetGenImage get allCategoryOutlined =>
+      const AssetGenImage('assets/icons/all_category_outlined.png');
+
   /// File path: assets/icons/arrow-left.svg
   SvgGenImage get arrowLeft => const SvgGenImage('assets/icons/arrow-left.svg');
 
+  /// File path: assets/icons/birthday_category.png
+  AssetGenImage get birthdayCategory =>
+      const AssetGenImage('assets/icons/birthday_category.png');
+
+  /// File path: assets/icons/book_club_category.png
+  AssetGenImage get bookClubCategory =>
+      const AssetGenImage('assets/icons/book_club_category.png');
+
+  /// File path: assets/icons/favorite_filled.png
+  AssetGenImage get favoriteFilled =>
+      const AssetGenImage('assets/icons/favorite_filled.png');
+
+  /// File path: assets/icons/favorite_outlined.png
+  AssetGenImage get favoriteOutlined =>
+      const AssetGenImage('assets/icons/favorite_outlined.png');
+
   /// File path: assets/icons/google.png
   AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
+
+  /// File path: assets/icons/home_filled.png
+  AssetGenImage get homeFilled =>
+      const AssetGenImage('assets/icons/home_filled.png');
+
+  /// File path: assets/icons/home_outlined.png
+  AssetGenImage get homeOutlined =>
+      const AssetGenImage('assets/icons/home_outlined.png');
 
   /// File path: assets/icons/lock.png
   AssetGenImage get lock => const AssetGenImage('assets/icons/lock.png');
@@ -29,14 +61,44 @@ class $AssetsIconsGen {
   /// File path: assets/icons/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/icons/moon.png');
 
+  /// File path: assets/icons/profile_filled.png
+  AssetGenImage get profileFilled =>
+      const AssetGenImage('assets/icons/profile_filled.png');
+
+  /// File path: assets/icons/profile_outlined.png
+  AssetGenImage get profileOutlined =>
+      const AssetGenImage('assets/icons/profile_outlined.png');
+
   /// File path: assets/icons/sms.png
   AssetGenImage get sms => const AssetGenImage('assets/icons/sms.png');
+
+  /// File path: assets/icons/sports_category.png
+  AssetGenImage get sportsCategory =>
+      const AssetGenImage('assets/icons/sports_category.png');
 
   /// File path: assets/icons/sun.png
   AssetGenImage get sun => const AssetGenImage('assets/icons/sun.png');
 
   /// List of all assets
-  List<dynamic> get values => [arrowLeft, google, lock, moon, sms, sun];
+  List<dynamic> get values => [
+    allCategory,
+    allCategoryOutlined,
+    arrowLeft,
+    birthdayCategory,
+    bookClubCategory,
+    favoriteFilled,
+    favoriteOutlined,
+    google,
+    homeFilled,
+    homeOutlined,
+    lock,
+    moon,
+    profileFilled,
+    profileOutlined,
+    sms,
+    sportsCategory,
+    sun,
+  ];
 }
 
 class $AssetsImagesGen {
