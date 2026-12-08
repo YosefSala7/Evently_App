@@ -24,5 +24,11 @@
     "favourite": "Favourite",
     "profile": "Profile",
     "en": "EN",
-    "ar": "AR"
+    "ar": "AR",
+    "all": "All",
+    "birthday": "Birthday",
+    "book_club": "Book Club",
+    "exhibition": "Exhibition",
+    "meeting": "Meeting",
+    "sports": "Sports"
 }

@@ -23,6 +23,9 @@ class SettingsProvider extends ChangeNotifier {
   bool isDarkMode() {
     return themeMode == AppTheme.darkTheme;
   }
+  bool isEnglish() {
+    return languageCode == "en";
+  }
 
   Future<void> loadLanguage() async {
     String languageCode =

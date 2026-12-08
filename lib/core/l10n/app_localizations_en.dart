@@ -87,4 +87,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ar => 'AR';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get birthday => 'Birthday';
+
+  @override
+  String get book_club => 'Book Club';
+
+  @override
+  String get exhibition => 'Exhibition';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get sports => 'Sports';
 }
