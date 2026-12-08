@@ -6,7 +6,7 @@ import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/theme/app_theme.dart';
 import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
-import 'package:evently/modules/on_boarding_view/presenter/widgets/custom_switch_button.dart';
+import 'package:evently/modules/onboarding/presenter/widgets/custom_switch_button.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
