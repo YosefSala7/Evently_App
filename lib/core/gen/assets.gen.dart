@@ -32,6 +32,13 @@ class $AssetsIconsGen {
   AssetGenImage get bookClubCategory =>
       const AssetGenImage('assets/icons/book_club_category.png');
 
+  /// File path: assets/icons/calendar-add.png
+  AssetGenImage get calendarAdd =>
+      const AssetGenImage('assets/icons/calendar-add.png');
+
+  /// File path: assets/icons/clock.png
+  AssetGenImage get clock => const AssetGenImage('assets/icons/clock.png');
+
   /// File path: assets/icons/exhibition.png
   AssetGenImage get exhibition =>
       const AssetGenImage('assets/icons/exhibition.png');
@@ -88,6 +95,8 @@ class $AssetsIconsGen {
     arrowLeft,
     birthdayCategory,
     bookClubCategory,
+    calendarAdd,
+    clock,
     exhibition,
     favoriteFilled,
     favoriteOutlined,
