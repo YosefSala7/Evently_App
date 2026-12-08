@@ -1,5 +1,6 @@
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/l10n/app_localizations.dart';
+import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/modules/home/presenter/screens/home_view.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,9 @@ class _LayoutViewState extends State<LayoutView> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
           elevation: 0,
         
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pushNamed(context, AppRoutes.addEvent);
+          },
           child: Icon(Icons.add),
         ),
       ),

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 
 class AppArrowBack extends StatelessWidget {
-  AppArrowBack({super.key, this.onTap});
-  Function()? onTap;
+  const AppArrowBack({super.key, this.onTap});
+  final Function()? onTap;
   @override
   Widget build(BuildContext context) {
     return Bounceable(
