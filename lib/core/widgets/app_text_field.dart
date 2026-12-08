@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 class CustomTextField extends StatefulWidget {
   final String hintText;
   final Image? prefixIcon;
+
   final TextEditingController? controller;
   final TextInputType keyboardType;
   final bool isPassword;
   final int? maxLines;
+  String? Function(String?)? validator;
   bool isObscure;
 
   CustomTextField({
@@ -19,6 +21,7 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.isPassword = false,
     this.isObscure = false,
+    this.validator
   });
 
   @override
@@ -29,11 +32,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+
       maxLines: widget.maxLines,
       controller: widget.controller,
       keyboardType: widget.keyboardType,
       obscureText: widget.isObscure,
-      
+      validator: widget.validator,
       style: TextStyle(color: AppColors.mainText(context), fontSize: 14),
       decoration: InputDecoration(
         
