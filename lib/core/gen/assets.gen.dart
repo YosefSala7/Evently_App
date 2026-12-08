@@ -17,10 +17,6 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/all_category.png
-  AssetGenImage get allCategory =>
-      const AssetGenImage('assets/icons/all_category.png');
-
   /// File path: assets/icons/all_category_outlined.png
   AssetGenImage get allCategoryOutlined =>
       const AssetGenImage('assets/icons/all_category_outlined.png');
@@ -35,6 +31,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/book_club_category.png
   AssetGenImage get bookClubCategory =>
       const AssetGenImage('assets/icons/book_club_category.png');
+
+  /// File path: assets/icons/exhibition.png
+  AssetGenImage get exhibition =>
+      const AssetGenImage('assets/icons/exhibition.png');
 
   /// File path: assets/icons/favorite_filled.png
   AssetGenImage get favoriteFilled =>
@@ -57,6 +57,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/lock.png
   AssetGenImage get lock => const AssetGenImage('assets/icons/lock.png');
+
+  /// File path: assets/icons/meeting.png
+  AssetGenImage get meeting => const AssetGenImage('assets/icons/meeting.png');
 
   /// File path: assets/icons/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/icons/moon.png');
@@ -81,17 +84,18 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<dynamic> get values => [
-    allCategory,
     allCategoryOutlined,
     arrowLeft,
     birthdayCategory,
     bookClubCategory,
+    exhibition,
     favoriteFilled,
     favoriteOutlined,
     google,
     homeFilled,
     homeOutlined,
     lock,
+    meeting,
     moon,
     profileFilled,
     profileOutlined,
@@ -111,6 +115,10 @@ class $AssetsImagesGen {
   AssetGenImage get beingCreative =>
       const AssetGenImage('assets/images/being-creative.png');
 
+  /// Directory path: assets/images/categories
+  $AssetsImagesCategoriesGen get categories =>
+      const $AssetsImagesCategoriesGen();
+
   /// File path: assets/images/change-setting.png
   AssetGenImage get changeSetting =>
       const AssetGenImage('assets/images/change-setting.png');
@@ -121,6 +129,64 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [evently, beingCreative, changeSetting];
+}
+
+class $AssetsImagesCategoriesGen {
+  const $AssetsImagesCategoriesGen();
+
+  /// File path: assets/images/categories/Birthday_Dark.png
+  AssetGenImage get birthdayDark =>
+      const AssetGenImage('assets/images/categories/Birthday_Dark.png');
+
+  /// File path: assets/images/categories/Birthday_Light.png
+  AssetGenImage get birthdayLight =>
+      const AssetGenImage('assets/images/categories/Birthday_Light.png');
+
+  /// File path: assets/images/categories/Book_Club_Dark.png
+  AssetGenImage get bookClubDark =>
+      const AssetGenImage('assets/images/categories/Book_Club_Dark.png');
+
+  /// File path: assets/images/categories/Book_Club_Light.png
+  AssetGenImage get bookClubLight =>
+      const AssetGenImage('assets/images/categories/Book_Club_Light.png');
+
+  /// File path: assets/images/categories/Exhibition_Dark.png
+  AssetGenImage get exhibitionDark =>
+      const AssetGenImage('assets/images/categories/Exhibition_Dark.png');
+
+  /// File path: assets/images/categories/Exhibition_Light.png
+  AssetGenImage get exhibitionLight =>
+      const AssetGenImage('assets/images/categories/Exhibition_Light.png');
+
+  /// File path: assets/images/categories/Meeting_Dark.png
+  AssetGenImage get meetingDark =>
+      const AssetGenImage('assets/images/categories/Meeting_Dark.png');
+
+  /// File path: assets/images/categories/Meeting_Light.png
+  AssetGenImage get meetingLight =>
+      const AssetGenImage('assets/images/categories/Meeting_Light.png');
+
+  /// File path: assets/images/categories/Sport_Dark.png
+  AssetGenImage get sportDark =>
+      const AssetGenImage('assets/images/categories/Sport_Dark.png');
+
+  /// File path: assets/images/categories/Sport_Light.png
+  AssetGenImage get sportLight =>
+      const AssetGenImage('assets/images/categories/Sport_Light.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    birthdayDark,
+    birthdayLight,
+    bookClubDark,
+    bookClubLight,
+    exhibitionDark,
+    exhibitionLight,
+    meetingDark,
+    meetingLight,
+    sportDark,
+    sportLight,
+  ];
 }
 
 class $AssetsImagesOnBoardingGen {

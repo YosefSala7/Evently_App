@@ -87,4 +87,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ar => 'عربي';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get birthday => 'عيد ميلاد';
+
+  @override
+  String get book_club => 'نادي القراءة';
+
+  @override
+  String get exhibition => 'معرض';
+
+  @override
+  String get meeting => 'اجتماع';
+
+  @override
+  String get sports => 'رياضة';
 }

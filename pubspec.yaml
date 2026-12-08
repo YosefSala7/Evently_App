@@ -1,5 +1,3 @@
-
-
 name: evently
 description: "A new Flutter project."
 
@@ -49,6 +47,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/images/on_boarding/
+    - assets/images/categories/
 
   fonts:
     - family: Poppins
