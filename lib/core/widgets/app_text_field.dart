@@ -32,8 +32,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-
-      maxLines: widget.maxLines,
+      maxLines: widget.isObscure?1:widget.maxLines,
       controller: widget.controller,
       keyboardType: widget.keyboardType,
       obscureText: widget.isObscure,

@@ -22,22 +22,23 @@ class _LayoutViewState extends State<LayoutView> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: Container(
-          decoration: BoxDecoration(
-    shape: BoxShape.circle,
-    boxShadow: [
-      BoxShadow(
-        color: AppColors.main(context).withValues(alpha: 0.5),
-        blurRadius: 12,
-        spreadRadius: 0,
-        offset: Offset(0, 4),
-      ),
-    ],
-  ),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.main(context).withValues(alpha: 0.5),
+              blurRadius: 12,
+              spreadRadius: 0,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
         child: FloatingActionButton(
-          
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(50),
+          ),
           elevation: 0,
-        
+
           onPressed: () {
             Navigator.pushNamed(context, AppRoutes.addEvent);
           },
