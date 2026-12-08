@@ -69,4 +69,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get skip => 'تخطي';
+
+  @override
+  String get welcome_back => 'مرحباً بعودتك ✨';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get favourite => 'المفضلة';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get en => 'إنجليزي';
+
+  @override
+  String get ar => 'عربي';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get birthday => 'عيد ميلاد';
+
+  @override
+  String get book_club => 'نادي القراءة';
+
+  @override
+  String get exhibition => 'معرض';
+
+  @override
+  String get meeting => 'اجتماع';
+
+  @override
+  String get sports => 'رياضة';
 }

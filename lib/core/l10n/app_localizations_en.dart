@@ -69,4 +69,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skip => 'Skip';
+
+  @override
+  String get welcome_back => 'Welcome Back ✨';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get en => 'EN';
+
+  @override
+  String get ar => 'AR';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get birthday => 'Birthday';
+
+  @override
+  String get book_club => 'Book Club';
+
+  @override
+  String get exhibition => 'Exhibition';
+
+  @override
+  String get meeting => 'Meeting';
+
+  @override
+  String get sports => 'Sports';
 }
