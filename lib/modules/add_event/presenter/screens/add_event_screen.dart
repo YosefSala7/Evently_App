@@ -6,6 +6,7 @@ import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
 import 'package:evently/core/widgets/custome_app_bar.dart';
+import 'package:evently/modules/home/presenter/manager/data_provider.dart';
 import 'package:evently/modules/home/presenter/widgets/tab_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -29,6 +30,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
   Widget build(BuildContext context) {
     final categories = getCategories(context).getRange(1, 6).toList();
     final settingsProvider = Provider.of<SettingsProvider>(context);
+    final dataProvider = Provider.of<DataProvider>(context);
+
     return Scaffold(
       appBar: CustomAppBar(title: "Add Event"),
       body: SingleChildScrollView(
@@ -229,15 +232,11 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     if (formKey.currentState!.validate() &&
                         selectedDate != null &&
                         selectedTime != null) {
-                      events.add(
-                        EventModel(
-                          category: categories[currentIndex],
+                      dataProvider.addEvent(category: categories[currentIndex],
                           date: selectedDate!,
                           time: selectedTime!,
                           desc: descController.text,
-                          title: titleController.text,
-                        ),
-                      );
+                          title: titleController.text,);
                     }
                     Navigator.pop(context);
                   },
