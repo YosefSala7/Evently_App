@@ -3,17 +3,19 @@ import 'package:flutter/material.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hintText;
-  final Image prefixIcon;
+  final Image? prefixIcon;
   final TextEditingController? controller;
   final TextInputType keyboardType;
   final bool isPassword;
+  final int? maxLines;
   bool isObscure;
 
   CustomTextField({
     super.key,
     required this.hintText,
-    required this.prefixIcon,
+    this.prefixIcon,
     this.controller,
+    this.maxLines,
     this.keyboardType = TextInputType.text,
     this.isPassword = false,
     this.isObscure = false,
@@ -27,12 +29,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: widget.maxLines,
       controller: widget.controller,
       keyboardType: widget.keyboardType,
       obscureText: widget.isObscure,
       
       style: TextStyle(color: AppColors.mainText(context), fontSize: 14),
       decoration: InputDecoration(
+        
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(
@@ -48,10 +52,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
             : null,
         hintText: widget.hintText,
         hintStyle: TextStyle(color: AppColors.secText(context), fontSize: 14),
-        prefixIcon: Padding(
+        prefixIcon: widget.prefixIcon!=null?Padding(
           padding: const EdgeInsets.only(left: 16, right: 12),
           child: widget.prefixIcon,
-        ),
+        ):null,
         filled: true,
         fillColor: AppColors.inputs(context),
         contentPadding: const EdgeInsets.symmetric(

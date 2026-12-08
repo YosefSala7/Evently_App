@@ -1,11 +1,12 @@
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/modules/add_event/presenter/screens/add_event_screen.dart';
 import 'package:evently/modules/auth/forgot_password.dart';
 import 'package:evently/modules/auth/sign_in_view.dart';
 import 'package:evently/modules/auth/sign_up_view.dart';
 import 'package:evently/modules/layout/layout_view.dart';
-import 'package:evently/modules/on_boarding_view/presenter/screens/on_boarding_screen.dart';
-import 'package:evently/modules/on_boarding_view/presenter/screens/welcome_screen.dart';
-import 'package:evently/modules/splash_view/presenter/splash_screen.dart';
+import 'package:evently/modules/onboarding/presenter/screens/on_boarding_screen.dart';
+import 'package:evently/modules/onboarding/presenter/screens/welcome_screen.dart';
+import 'package:evently/modules/splash/presenter/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -44,6 +45,11 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       return MaterialPageRoute(
         settings: settings,
         builder: (_) => ForgotPassword(),
+      );
+    case AppRoutes.addEvent:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => AddEventScreen(),
       );
     default:
       return MaterialPageRoute(
