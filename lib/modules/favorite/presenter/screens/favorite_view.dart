@@ -1,20 +1,22 @@
-import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
-import 'package:evently/modules/home/presenter/manager/data_provider.dart';
 import 'package:evently/modules/home/presenter/widgets/event_card.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-class FavoriteView extends StatelessWidget {
-  const new({super.key});
+class FavoriteView extends StatefulWidget {
+  const FavoriteView({super.key});
+
+  @override
+  State<FavoriteView> createState() => _FavoriteViewState();
+}
+
+class _FavoriteViewState extends State<FavoriteView> {
+  String searchQuery = "";
 
   @override
   Widget build(BuildContext context) {
-    final categories = getCategories(context);
-
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -25,6 +27,11 @@ class FavoriteView extends StatelessWidget {
               CustomTextField(
                 hintText: "Search for event",
                 prefixIcon: Assets.icons.search.image(width: 24),
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value.trim().toLowerCase();
+                  });
+                },
               ),
               StreamBuilder(
                 stream: FireStoreServices.getStreamFavorite(),
@@ -38,6 +45,12 @@ class FavoriteView extends StatelessWidget {
                   List<EventModel> eventsList = snapshot.data!.docs.map((e) {
                     return e.data();
                   }).toList();
+
+                  if (searchQuery.isNotEmpty) {
+                    eventsList = eventsList.where((event) {
+                      return event.title.toLowerCase().contains(searchQuery) || event.desc.toLowerCase().contains(searchQuery);
+                    }).toList();
+                  }
 
                   if (eventsList.isEmpty) {
                     return Text("No Events Yet");
