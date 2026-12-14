@@ -1,5 +1,6 @@
 import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
+import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
@@ -26,7 +27,6 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     final categories = getCategories(context);
     final settingsProvider = Provider.of<SettingsProvider>(context);
-    final dataProvider = Provider.of<DataProvider>(context);
 
     return Scaffold(
       body: SafeArea(
@@ -130,17 +130,37 @@ class _HomeViewState extends State<HomeView> {
                 ],
               ),
             ),
-            Expanded(
-              child: ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                separatorBuilder: (context, index) {
-                  return const SizedBox(height: 16);
-                },
-                itemCount: dataProvider.events.length,
-                itemBuilder: (context, index) {
-                  return EventCard(event: dataProvider.events[index]);
-                },
-              ),
+            StreamBuilder(
+              stream: FireStoreServices.getStreamEvents(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return Text(snapshot.error.toString());
+                }
+                List<EventModel> eventsList = filterEvents(
+                  allEvents: snapshot.data!.docs.map((e) {
+                    return e.data();
+                  },).toList(),
+                  categoryID: categories[selectedCategoryIndex].id,
+                );
+                if(eventsList.isEmpty){
+                  return Text("No Events Yet");
+                }
+                return Expanded(
+                  child: ListView.separated(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    separatorBuilder: (context, index) {
+                      return const SizedBox(height: 16);
+                    },
+                    itemCount: eventsList.length,
+                    itemBuilder: (context, index) {
+                      return EventCard(event: eventsList[index]);
+                    },
+                  ),
+                );
+              },
             ),
           ],
         ),

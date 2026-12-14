@@ -6,6 +6,9 @@ abstract class AppColors {
   // Shared Colors
   static const Color disable = Color(0xFFB9B9B9);
   static const Color red = Color(0xFFFF3232);
+  static const Color error = Color(0xFFFAD2CF);
+  static const Color success = Color(0xFFCBEAD8);
+  static const Color warning = Color(0xFFFDE3A7);
   static const Color white = Color(0xFFFFFFFF);
 
   // Light Mode Colors
