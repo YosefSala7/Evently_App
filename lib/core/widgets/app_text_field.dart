@@ -10,6 +10,7 @@ class CustomTextField extends StatefulWidget {
   final bool isPassword;
   final int? maxLines;
   String? Function(String?)? validator;
+  void Function(String)? onChanged;
   bool isObscure;
 
   CustomTextField({
@@ -21,7 +22,8 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.isPassword = false,
     this.isObscure = false,
-    this.validator
+    this.validator,
+    this.onChanged
   });
 
   @override
@@ -32,6 +34,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: widget.onChanged,
       maxLines: widget.isObscure?1:widget.maxLines,
       controller: widget.controller,
       keyboardType: widget.keyboardType,
