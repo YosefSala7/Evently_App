@@ -3,6 +3,7 @@ import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
+import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/services/toast_services.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/widgets/app_icon_button.dart';
@@ -28,6 +29,9 @@ class EventDetailsScreen extends StatelessWidget {
             icon: Assets.icons.editIcon.path,
             iconColor: AppColors.main(context),
             iconSize: 24,
+            onTap: () {
+              Navigator.pushNamed(context, AppRoutes.editEvent,arguments: event);
+            },
           ),
           SizedBox(width: 8),
           AppIconButton(
@@ -42,7 +46,7 @@ class EventDetailsScreen extends StatelessWidget {
                   );
                   Navigator.pop(context);
                 } else {
-                  SnackBarSevices.showErrorMeassage("Error Happend, try again");
+                  SnackBarSevices.showErrorMeassage("Error Happen, try again");
                 }
               });
               EasyLoading.dismiss();
