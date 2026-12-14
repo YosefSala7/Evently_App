@@ -1,7 +1,9 @@
 import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
+import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
+import 'package:evently/core/services/toast_services.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
@@ -10,6 +12,7 @@ import 'package:evently/modules/home/presenter/manager/data_provider.dart';
 import 'package:evently/modules/home/presenter/widgets/tab_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -30,7 +33,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
   Widget build(BuildContext context) {
     final categories = getCategories(context).getRange(1, 6).toList();
     final settingsProvider = Provider.of<SettingsProvider>(context);
-    final dataProvider = Provider.of<DataProvider>(context);
 
     return Scaffold(
       appBar: CustomAppBar(title: "Add Event"),
@@ -232,13 +234,27 @@ class _AddEventScreenState extends State<AddEventScreen> {
                     if (formKey.currentState!.validate() &&
                         selectedDate != null &&
                         selectedTime != null) {
-                      dataProvider.addEvent(category: categories[currentIndex],
-                          date: selectedDate!,
+                      EasyLoading.show();
+                      FireStoreServices.addNewEvent(
+                        EventModel(
                           time: selectedTime!,
+                          categoryID: categories[currentIndex].id,
+                          date: selectedDate!,
                           desc: descController.text,
-                          title: titleController.text,);
+                          title: titleController.text,
+                        ),
+                      ).then((value) {
+                        
+                        if (value) {
+                          EasyLoading.dismiss();
+                          SnackBarSevices.showSuccessMeassage("Event Added Successfully");
+                        } else {
+                          EasyLoading.dismiss();
+                          SnackBarSevices.showErrorMeassage("Event Hasn's added");
+                        }
+                      });
+                      Navigator.pop(context);
                     }
-                    Navigator.pop(context);
                   },
                 ),
               ),

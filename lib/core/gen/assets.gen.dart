@@ -39,6 +39,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/clock.png
   AssetGenImage get clock => const AssetGenImage('assets/icons/clock.png');
 
+  /// File path: assets/icons/error_icon.png
+  AssetGenImage get errorIcon =>
+      const AssetGenImage('assets/icons/error_icon.png');
+
   /// File path: assets/icons/exhibition.png
   AssetGenImage get exhibition =>
       const AssetGenImage('assets/icons/exhibition.png');
@@ -79,6 +83,9 @@ class $AssetsIconsGen {
   AssetGenImage get profileOutlined =>
       const AssetGenImage('assets/icons/profile_outlined.png');
 
+  /// File path: assets/icons/search.png
+  AssetGenImage get search => const AssetGenImage('assets/icons/search.png');
+
   /// File path: assets/icons/sms.png
   AssetGenImage get sms => const AssetGenImage('assets/icons/sms.png');
 
@@ -86,8 +93,16 @@ class $AssetsIconsGen {
   AssetGenImage get sportsCategory =>
       const AssetGenImage('assets/icons/sports_category.png');
 
+  /// File path: assets/icons/success_icon.png
+  AssetGenImage get successIcon =>
+      const AssetGenImage('assets/icons/success_icon.png');
+
   /// File path: assets/icons/sun.png
   AssetGenImage get sun => const AssetGenImage('assets/icons/sun.png');
+
+  /// File path: assets/icons/warning_icon.png
+  AssetGenImage get warningIcon =>
+      const AssetGenImage('assets/icons/warning_icon.png');
 
   /// List of all assets
   List<dynamic> get values => [
@@ -97,6 +112,7 @@ class $AssetsIconsGen {
     bookClubCategory,
     calendarAdd,
     clock,
+    errorIcon,
     exhibition,
     favoriteFilled,
     favoriteOutlined,
@@ -108,9 +124,12 @@ class $AssetsIconsGen {
     moon,
     profileFilled,
     profileOutlined,
+    search,
     sms,
     sportsCategory,
+    successIcon,
     sun,
+    warningIcon,
   ];
 }
 
