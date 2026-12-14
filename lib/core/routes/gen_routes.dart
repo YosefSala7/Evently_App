@@ -3,6 +3,7 @@ import 'package:evently/modules/add_event/presenter/screens/add_event_screen.dar
 import 'package:evently/modules/auth/forgot_password.dart';
 import 'package:evently/modules/auth/sign_in_view.dart';
 import 'package:evently/modules/auth/sign_up_view.dart';
+import 'package:evently/modules/event_details/presenter/screens/event_details_screen.dart';
 import 'package:evently/modules/layout/layout_view.dart';
 import 'package:evently/modules/onboarding/presenter/screens/on_boarding_screen.dart';
 import 'package:evently/modules/onboarding/presenter/screens/welcome_screen.dart';
@@ -50,6 +51,11 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
       return MaterialPageRoute(
         settings: settings,
         builder: (_) => AddEventScreen(),
+      );
+    case AppRoutes.eventDetails:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => EventDetailsScreen(),
       );
     default:
       return MaterialPageRoute(

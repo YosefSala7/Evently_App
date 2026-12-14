@@ -57,4 +57,14 @@ abstract class FireStoreServices {
       await collectionRef.doc(event.eventID).update(event.toFirestore());
     } catch (e) {}
   }
+
+  static Future<bool> deleteEvent(EventModel event) async {
+    try {
+      final collectionRef = _getCollectionRef();
+      await collectionRef.doc(event.eventID).delete();
+      return await Future.value(true);
+    } catch (e) {
+      return await Future.value(false);
+    }
+  }
 }

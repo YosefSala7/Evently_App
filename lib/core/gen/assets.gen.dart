@@ -39,6 +39,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/clock.png
   AssetGenImage get clock => const AssetGenImage('assets/icons/clock.png');
 
+  /// File path: assets/icons/edit_icon.png
+  AssetGenImage get editIcon =>
+      const AssetGenImage('assets/icons/edit_icon.png');
+
   /// File path: assets/icons/error_icon.png
   AssetGenImage get errorIcon =>
       const AssetGenImage('assets/icons/error_icon.png');
@@ -100,6 +104,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/sun.png
   AssetGenImage get sun => const AssetGenImage('assets/icons/sun.png');
 
+  /// File path: assets/icons/trash_icon.png
+  AssetGenImage get trashIcon =>
+      const AssetGenImage('assets/icons/trash_icon.png');
+
   /// File path: assets/icons/warning_icon.png
   AssetGenImage get warningIcon =>
       const AssetGenImage('assets/icons/warning_icon.png');
@@ -112,6 +120,7 @@ class $AssetsIconsGen {
     bookClubCategory,
     calendarAdd,
     clock,
+    editIcon,
     errorIcon,
     exhibition,
     favoriteFilled,
@@ -129,6 +138,7 @@ class $AssetsIconsGen {
     sportsCategory,
     successIcon,
     sun,
+    trashIcon,
     warningIcon,
   ];
 }
