@@ -1,7 +1,8 @@
+import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
+import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/theme/app_colors.dart';
-import 'package:evently/modules/home/presenter/manager/data_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:intl/intl.dart';
@@ -19,7 +20,7 @@ class _EventCardState extends State<EventCard> {
   @override
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
-    final dataProvider = Provider.of<DataProvider>(context);
+    CategoryModel category = getCategoryByID(widget.event.categoryID, context);
 
     return Container(
       clipBehavior: .hardEdge,
@@ -33,11 +34,11 @@ class _EventCardState extends State<EventCard> {
           settingsProvider.isDarkMode()
               ? ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: widget.event.category.darkImg!,
+                  child: category.darkImg!,
                 )
               : ClipRRect(
                   borderRadius: BorderRadius.circular(16),
-                  child: widget.event.category.lightImg!,
+                  child: category.lightImg!,
                 ),
           Positioned(
             top: 0,
@@ -81,8 +82,11 @@ class _EventCardState extends State<EventCard> {
                   ),
                   Spacer(),
                   Bounceable(
-                    onTap: () {
-                      dataProvider.editIsFavorite(widget.event);
+                    onTap: () async {
+                      setState(() {
+                        widget.event.isFavorite = !widget.event.isFavorite;
+                      });
+                      await FireStoreServices.updateEvent(widget.event);
                     },
                     child: widget.event.isFavorite
                         ? Icon(
