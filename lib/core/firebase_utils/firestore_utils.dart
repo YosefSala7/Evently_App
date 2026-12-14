@@ -51,11 +51,14 @@ abstract class FireStoreServices {
     return collectionRef.snapshots();
   }
 
-  static Future<void> updateEvent(EventModel event) async {
+  static Future<bool> updateEvent(EventModel event) async {
     try {
       final collectionRef = _getCollectionRef();
       await collectionRef.doc(event.eventID).update(event.toFirestore());
-    } catch (e) {}
+      return await Future.value(true);
+    } catch (e) {
+      return await Future.value(false);
+    }
   }
 
   static Future<bool> deleteEvent(EventModel event) async {
