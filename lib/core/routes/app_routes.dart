@@ -7,4 +7,5 @@ abstract class AppRoutes {
   static const String signUpRoute = "/signUp";
   static const String forgetPassRoute = "/forgetPassword";
   static const String addEvent = "/addEvent";
+  static const String eventDetails = "/eventDetails";
 }
