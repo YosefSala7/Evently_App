@@ -15,8 +15,10 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAji4TBdGor4shvyv60YOyas4sbJHdpIAU"
+          "current_key": "AIzaSyAji4TBdGor4shvyv60YOyas4sbJHdpIAU",
+          "client_type": 3
         }
+        
       ],
       "services": {
         "appinvite_service": {
