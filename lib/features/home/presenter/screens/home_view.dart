@@ -8,6 +8,7 @@ import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/theme/app_theme.dart';
 import 'package:evently/features/home/presenter/widgets/event_card.dart';
 import 'package:evently/features/home/presenter/widgets/tab_card.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
@@ -22,7 +23,7 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   int selectedCategoryIndex = 0;
-
+  final User? currentUser = FirebaseAuth.instance.currentUser;
   @override
   Widget build(BuildContext context) {
     final categories = getCategories(context);
@@ -50,7 +51,7 @@ class _HomeViewState extends State<HomeView> {
                         ),
                       ),
                       Text(
-                        "Youssef Salah",
+                        currentUser?.displayName??"Anonymous",
                         style: Theme.of(context).textTheme.titleLarge
                             ?.copyWith(fontWeight: .w500),
                       ),
