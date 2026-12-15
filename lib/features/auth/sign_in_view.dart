@@ -11,7 +11,10 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';
 
 class SignInView extends StatelessWidget {
-  const SignInView({super.key});
+  SignInView({super.key});
+  final _formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -33,54 +36,83 @@ class SignInView extends StatelessWidget {
                     isDarkMode: settignProvider.isDarkMode(),
                     color: AppColors.darkMain,
                   ),
-              Column(
-                spacing: 16,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Login to your account',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  CustomTextField(
-                    hintText: 'Enter your email',
-                    prefixIcon: Assets.icons.sms.image(width: 24),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    spacing: 8,
-                    children: [
-                      CustomTextField(
-                        hintText: 'Enter your password',
-                        prefixIcon: Assets.icons.lock.image(width: 24),
-                        isObscure: true,
-                        isPassword: true,
-                      ),
-                      Bounceable(
-                        onTap: () {
-                          Navigator.pushNamed(
-                            context,
-                            AppRoutes.forgetPassRoute,
-                          );
-                        },
-                        child: Text(
-                          "Forget Password?",
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: AppColors.main(context),
-                                fontWeight: FontWeight.w600,
-                                decoration: TextDecoration.underline,
-                                decorationColor: AppColors.main(context),
-                                decorationThickness: 1.5,
-                              ),
+              Form(
+                key: _formKey,
+                child: Column(
+                  spacing: 16,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Login to your account',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    CustomTextField(
+                      controller: emailController,
+                      hintText: 'Enter your email',
+                      prefixIcon: Assets.icons.sms.image(width: 24),
+                      validator: (value) {
+                        final emailRegExp = RegExp(
+                          r"^[\w]{2,}\@[a-z]{2,}\.[a-z]{2,}",
+                        );
+                        String data = value?.trim() ?? "";
+                        if (data.isEmpty) {
+                          return "required field";
+                        }
+                        if (!emailRegExp.hasMatch(data)) {
+                          return "Enter a valid email";
+                        }
+                        return null;
+                      },
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: 8,
+                      children: [
+                        CustomTextField(
+                          controller: passwordController,
+                          hintText: 'Enter your password',
+                          prefixIcon: Assets.icons.lock.image(width: 24),
+                          isObscure: true,
+                          isPassword: true,
+                          validator: (value) {
+                            String data = value?.trim() ?? "";
+                            if (data.isEmpty) {
+                              return "required field";
+                            }
+
+                            return null;
+                          },
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        Bounceable(
+                          onTap: () {
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.forgetPassRoute,
+                            );
+                          },
+                          child: Text(
+                            "Forget Password?",
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: AppColors.main(context),
+                                  fontWeight: FontWeight.w600,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.main(context),
+                                  decorationThickness: 1.5,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-              AppElevatedButton(onTap: () {
-                Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
-              }, title: 'Login'),
+              AppElevatedButton(
+                onTap: () {
+                  if (_formKey.currentState!.validate()) {}
+                },
+                title: 'Login',
+              ),
               Column(
                 spacing: 24,
                 children: [

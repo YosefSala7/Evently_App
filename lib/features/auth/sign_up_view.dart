@@ -11,8 +11,11 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';
 
 class SignUpView extends StatelessWidget {
-  const new({super.key});
-
+  new({super.key});
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final settignProvider = Provider.of<SettingsProvider>(context);
@@ -26,37 +29,79 @@ class SignUpView extends StatelessWidget {
             children: [
               Assets.images.evently
                   .image(width: MediaQuery.widthOf(context) * 0.4)
-                  .darkModeWidget(isDarkMode: settignProvider.isDarkMode(),color: AppColors.darkMain),
-              Column(
-                spacing: 16,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Create your account',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                  .darkModeWidget(
+                    isDarkMode: settignProvider.isDarkMode(),
+                    color: AppColors.darkMain,
                   ),
-                  CustomTextField(
-                    hintText: 'Enter your name',
-                    prefixIcon: Assets.icons.sms.image(width: 24),
-                  ),
-                  CustomTextField(
-                    hintText: 'Enter your email',
-                    prefixIcon: Assets.icons.sms.image(width: 24),
-                  ),
-                  CustomTextField(
-                    hintText: 'Enter your password',
-                    prefixIcon: Assets.icons.lock.image(width: 24),
-                    isObscure: true,
-                    isPassword: true,
-                  ),
-                  CustomTextField(
-                    hintText: 'Confirm your password',
-                    prefixIcon: Assets.icons.lock.image(width: 24),
-                    isObscure: true,
-                    isPassword: true,
-                  ),
-
-                ],
+              Form(
+                key: _formKey,
+                child: Column(
+                  spacing: 16,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Create your account',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    CustomTextField(
+                      hintText: 'Enter your name',
+                      prefixIcon: Assets.icons.sms.image(width: 24),
+                    ),
+                    CustomTextField(
+                      controller: _emailController,
+                      hintText: 'Enter your email',
+                      prefixIcon: Assets.icons.sms.image(width: 24),
+                      validator: (value) {
+                        final emailRegExp = RegExp(
+                          r"^[\w]{2,}\@[a-z]{2,}\.[a-z]{2,}",
+                        );
+                        String data = value?.trim() ?? "";
+                        if (data.isEmpty) {
+                          return "required field";
+                        }
+                        if (!emailRegExp.hasMatch(data)) {
+                          return "Enter a valid email";
+                        }
+                        return null;
+                      },
+                    ),
+                    CustomTextField(
+                      controller: _passwordController,
+                      hintText: 'Enter your password',
+                      prefixIcon: Assets.icons.lock.image(width: 24),
+                      isObscure: true,
+                      isPassword: true,
+                      validator: (value) {
+                        final passwordRegExp = RegExp(r"\d\w\W");
+                        String data = value?.trim() ?? "";
+                        if (data.isEmpty) {
+                          return "required field";
+                        }
+                        if (!passwordRegExp.hasMatch(data)) {
+                          return "Enter a Strong Password";
+                        }
+                        return null;
+                      },
+                    ),
+                    CustomTextField(
+                      controller: _confirmPasswordController,
+                      hintText: 'Confirm your password',
+                      prefixIcon: Assets.icons.lock.image(width: 24),
+                      isObscure: true,
+                      isPassword: true,
+                      validator: (value) {
+                        String data = value?.trim() ?? "";
+                        if (data.isEmpty) {
+                          return "required field";
+                        }
+                        if (data != _passwordController.text) {
+                          return "Password Doesn't Match";
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                ),
               ),
               AppElevatedButton(onTap: () {}, title: 'Sign up'),
               Column(
