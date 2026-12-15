@@ -1,8 +1,10 @@
 import 'package:evently/core/data/models/auth_request.dart';
-import 'package:evently/core/firebase_auth_services/farebase_auth_services.dart';
+import 'package:evently/core/firebase_utils/farebase_auth_services.dart';
+import 'package:evently/core/firebase_utils/firebase_google_auth.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/core/services/toast_services.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
@@ -83,7 +85,7 @@ class SignInView extends StatelessWidget {
                               if (data.isEmpty) {
                                 return "required field";
                               }
-            
+
                               return null;
                             },
                           ),
@@ -121,14 +123,16 @@ class SignInView extends StatelessWidget {
                           password: passwordController.text,
                         ),
                       ).then((value) {
-                        if(value){
+                        if (value) {
                           EasyLoading.dismiss();
-                          Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
-                        }else{
+                          Navigator.pushReplacementNamed(
+                            context,
+                            AppRoutes.layoutRoute,
+                          );
+                        } else {
                           EasyLoading.dismiss();
                         }
-                      },);
-                      
+                      });
                     }
                   },
                   title: 'Login',
@@ -189,7 +193,22 @@ class SignInView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    GoogleAppButton(onTap: () {}),
+                    GoogleAppButton(
+                      onTap: () async {
+                        EasyLoading.show();
+                        await FirebaseGoogleAuth.SignIn().then(
+                        (value) {
+                          if(value){
+                            EasyLoading.dismiss();
+                            SnackBarSevices.showSuccessMeassage("Logged In Succefully");
+                            Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
+                          }else{
+                            EasyLoading.dismiss();
+                            SnackBarSevices.showErrorMeassage("field to login");
+                          }
+                        });
+                      },
+                    ),
                   ],
                 ),
               ],

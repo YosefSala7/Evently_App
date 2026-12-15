@@ -1,5 +1,5 @@
 import 'package:evently/core/data/models/auth_request.dart';
-import 'package:evently/core/firebase_auth_services/farebase_auth_services.dart';
+import 'package:evently/core/firebase_utils/farebase_auth_services.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
