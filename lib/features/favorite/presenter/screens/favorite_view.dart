@@ -2,7 +2,7 @@ import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
-import 'package:evently/modules/home/presenter/widgets/event_card.dart';
+import 'package:evently/features/home/presenter/widgets/event_card.dart';
 import 'package:flutter/material.dart';
 
 class FavoriteView extends StatefulWidget {

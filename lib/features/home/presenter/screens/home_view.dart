@@ -6,9 +6,9 @@ import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/theme/app_theme.dart';
-import 'package:evently/modules/home/presenter/manager/data_provider.dart';
-import 'package:evently/modules/home/presenter/widgets/event_card.dart';
-import 'package:evently/modules/home/presenter/widgets/tab_card.dart';
+import 'package:evently/features/home/presenter/widgets/event_card.dart';
+import 'package:evently/features/home/presenter/widgets/tab_card.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';

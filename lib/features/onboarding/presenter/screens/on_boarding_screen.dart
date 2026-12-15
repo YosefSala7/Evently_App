@@ -7,8 +7,9 @@ import 'package:evently/core/utils/extentions.dart';
 import 'package:evently/core/utils/shared_prefs_storage.dart';
 import 'package:evently/core/widgets/app_arrow_back.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
-import 'package:evently/modules/onboarding/data/models/on_boarding_modal.dart';
-import 'package:evently/modules/onboarding/presenter/widgets/custom_indicator.dart';
+import 'package:evently/features/onboarding/data/models/on_boarding_modal.dart';
+import 'package:evently/features/onboarding/presenter/widgets/custom_indicator.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';
