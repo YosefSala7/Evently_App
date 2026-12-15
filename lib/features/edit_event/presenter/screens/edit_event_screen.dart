@@ -8,34 +8,51 @@ import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/core/widgets/app_elevated_button.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
 import 'package:evently/core/widgets/custome_app_bar.dart';
-import 'package:evently/modules/home/presenter/manager/data_provider.dart';
-import 'package:evently/modules/home/presenter/widgets/tab_card.dart';
+import 'package:evently/features/home/presenter/widgets/tab_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-class AddEventScreen extends StatefulWidget {
+class EditEventScreen extends StatefulWidget {
   const new({super.key});
   @override
-  State<AddEventScreen> createState() => _AddEventScreenState();
+  State<EditEventScreen> createState() => _AddEventScreenState();
 }
 
-class _AddEventScreenState extends State<AddEventScreen> {
+class _AddEventScreenState extends State<EditEventScreen> {
+  bool isInit = false;
   int currentIndex = 0;
   final formKey = GlobalKey<FormState>();
   final titleController = TextEditingController();
   final descController = TextEditingController();
-  DateTime? selectedDate;
-  TimeOfDay? selectedTime;
+  late DateTime selectedDate;
+  late TimeOfDay selectedTime;
+  late List<CategoryModel> categories;
+  late EventModel event;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!isInit) {
+      categories = getCategories(context).getRange(1, 6).toList();
+      event = ModalRoute.of(context)!.settings.arguments as EventModel;
+      currentIndex = categories.indexWhere((element) {
+        return element.id == event.categoryID;
+      });
+      titleController.text = event.title;
+      descController.text = event.desc;
+      selectedDate = event.date;
+      selectedTime = event.time;
+    }
+    isInit = true;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final categories = getCategories(context).getRange(1, 6).toList();
     final settingsProvider = Provider.of<SettingsProvider>(context);
-
     return Scaffold(
-      appBar: CustomAppBar(title: "Add Event"),
+      appBar: CustomAppBar(title: "Edit event"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(
@@ -175,11 +192,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         pickDate();
                       },
                       child: Text(
-                        selectedDate != null
-                            ? DateFormat.yMMMd()
-                                  .format(selectedDate!)
-                                  .toString()
-                            : "Choose date",
+                        DateFormat.yMMMd().format(selectedDate).toString(),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.main(context),
                           decoration: .underline,
@@ -213,9 +226,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         pickTime();
                       },
                       child: Text(
-                        selectedTime == null
-                            ? 'Choose time'
-                            : selectedTime!.format(context),
+                        selectedTime.format(context),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: AppColors.main(context),
                           decoration: .underline,
@@ -229,28 +240,27 @@ class _AddEventScreenState extends State<AddEventScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: AppElevatedButton(
-                  title: "Add event",
-                  onTap: () {
-                    if (formKey.currentState!.validate() &&
-                        selectedDate != null &&
-                        selectedTime != null) {
+                  title: "Update event",
+                  onTap: () async {
+                    if (formKey.currentState!.validate()) {
                       EasyLoading.show();
-                      FireStoreServices.addNewEvent(
-                        EventModel(
-                          time: selectedTime!,
-                          categoryID: categories[currentIndex].id,
-                          date: selectedDate!,
-                          desc: descController.text,
-                          title: titleController.text,
-                        ),
-                      ).then((value) {
-                        
+                      event.categoryID = categories[currentIndex].id;
+                      event.date = selectedDate;
+                      event.time = selectedTime;
+                      event.title = titleController.text;
+                      event.desc = descController.text;
+
+                      await FireStoreServices.updateEvent(event).then((value) {
                         if (value) {
                           EasyLoading.dismiss();
-                          SnackBarSevices.showSuccessMeassage("Event Added Successfully");
+                          SnackBarSevices.showSuccessMeassage(
+                            "Event Updated Successfully",
+                          );
                         } else {
                           EasyLoading.dismiss();
-                          SnackBarSevices.showErrorMeassage("Event Hasn's added");
+                          SnackBarSevices.showErrorMeassage(
+                            "Event Hasn's Updated",
+                          );
                         }
                       });
                       Navigator.pop(context);
@@ -269,7 +279,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate ?? now,
+      initialDate: selectedDate,
       firstDate: now,
       lastDate: DateTime(now.year + 5),
     );

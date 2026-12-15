@@ -1,14 +1,15 @@
 import 'package:evently/core/routes/app_routes.dart';
-import 'package:evently/modules/add_event/presenter/screens/add_event_screen.dart';
-import 'package:evently/modules/auth/forgot_password.dart';
-import 'package:evently/modules/auth/sign_in_view.dart';
-import 'package:evently/modules/auth/sign_up_view.dart';
-import 'package:evently/modules/edit_event/presenter/screens/edit_event_screen.dart';
-import 'package:evently/modules/event_details/presenter/screens/event_details_screen.dart';
-import 'package:evently/modules/layout/layout_view.dart';
-import 'package:evently/modules/onboarding/presenter/screens/on_boarding_screen.dart';
-import 'package:evently/modules/onboarding/presenter/screens/welcome_screen.dart';
-import 'package:evently/modules/splash/presenter/splash_screen.dart';
+import 'package:evently/features/add_event/presenter/screens/add_event_screen.dart';
+import 'package:evently/features/auth/forgot_password.dart';
+import 'package:evently/features/auth/sign_in_view.dart';
+import 'package:evently/features/auth/sign_up_view.dart' show SignUpView;
+import 'package:evently/features/edit_event/presenter/screens/edit_event_screen.dart';
+import 'package:evently/features/event_details/presenter/screens/event_details_screen.dart';
+import 'package:evently/features/layout/layout_view.dart';
+import 'package:evently/features/onboarding/presenter/screens/on_boarding_screen.dart';
+import 'package:evently/features/onboarding/presenter/screens/welcome_screen.dart';
+import 'package:evently/features/splash/presenter/splash_screen.dart';
+
 import 'package:flutter/material.dart';
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
