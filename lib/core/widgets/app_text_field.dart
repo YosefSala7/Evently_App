@@ -34,6 +34,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autovalidateMode:AutovalidateMode.always ,
       onChanged: widget.onChanged,
       maxLines: widget.isObscure?1:widget.maxLines,
       controller: widget.controller,
