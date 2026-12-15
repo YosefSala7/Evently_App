@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 abstract class SnackBarSevices {
   static void showSuccessMeassage(String msg) {
     BotToast.showCustomNotification(
-
       toastBuilder: (void Function() cancleFunc) {
         return Container(
           width: double.infinity,
@@ -20,7 +19,10 @@ abstract class SnackBarSevices {
             direction: Axis.horizontal,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Flexible(flex: 0, child: Assets.icons.successIcon.image(width: 24,height: 24,)),
+              Flexible(
+                flex: 0,
+                child: Assets.icons.successIcon.image(width: 24, height: 24),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 1,
@@ -57,7 +59,10 @@ abstract class SnackBarSevices {
             direction: Axis.horizontal,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Flexible(flex: 0, child: Assets.icons.warningIcon.image(width: 24,height: 24,)),
+              Flexible(
+                flex: 0,
+                child: Assets.icons.warningIcon.image(width: 24, height: 24),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 1,
@@ -94,7 +99,10 @@ abstract class SnackBarSevices {
             direction: Axis.horizontal,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Flexible(flex: 0, child: Assets.icons.warningIcon.image(width: 24,height: 24,)),
+              Flexible(
+                flex: 0,
+                child: Assets.icons.errorIcon.image(width: 24, height: 24),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 flex: 1,

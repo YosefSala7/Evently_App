@@ -1,7 +1,10 @@
 import 'package:evently/core/routes/app_routes.dart';
+import 'package:evently/features/add_event/presenter/screens/add_event_screen.dart';
 import 'package:evently/features/auth/forgot_password.dart';
 import 'package:evently/features/auth/sign_in_view.dart';
 import 'package:evently/features/auth/sign_up_view.dart';
+import 'package:evently/features/edit_event/presenter/screens/edit_event_screen.dart';
+import 'package:evently/features/event_details/presenter/screens/event_details_screen.dart';
 import 'package:evently/features/layout/layout_view.dart';
 import 'package:evently/features/on_boarding_view/presenter/screens/on_boarding_screen.dart';
 import 'package:evently/features/on_boarding_view/presenter/screens/welcome_screen.dart';
