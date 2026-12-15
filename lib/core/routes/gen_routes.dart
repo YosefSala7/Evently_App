@@ -45,6 +45,21 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
         settings: settings,
         builder: (_) => ForgotPassword(),
       );
+    case AppRoutes.addEvent:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => AddEventScreen(),
+      );
+    case AppRoutes.eventDetails:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => EventDetailsScreen(),
+      );
+    case AppRoutes.editEvent:
+      return MaterialPageRoute(
+        settings: settings,
+        builder: (_) => EditEventScreen(),
+      );
     default:
       return MaterialPageRoute(
         settings: settings,
