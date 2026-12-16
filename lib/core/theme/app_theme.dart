@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 abstract class AppTheme {
+  
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
@@ -42,13 +43,13 @@ abstract class AppTheme {
         fontFamily: "Poppins",
         fontSize: 18,
         fontWeight: FontWeight.w600,
-        color: AppColors.lightMainText,
+        color: AppColors.lightMain,
       ),
       bodyLarge: TextStyle(
         fontFamily: "Poppins",
         fontSize: 16,
         fontWeight: FontWeight.w500,
-        color: AppColors.lightMainText,
+        color: AppColors.lightSecText,
       ),
       bodyMedium: TextStyle(
         fontFamily: "Poppins",
