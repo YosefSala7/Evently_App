@@ -27,7 +27,7 @@ abstract class FarebaseAuthServices {
     try {
       final credential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(
-            email: user.email,
+            email: user.email.trim(),
             password: user.password,
           );
       await credential.user!.updateDisplayName(user.name);
@@ -39,6 +39,10 @@ abstract class FarebaseAuthServices {
       } else if (e.code == 'email-already-in-use') {
         SnackBarSevices.showErrorMeassage(
           'The account already exists for that email.',
+        );
+      }else{
+        SnackBarSevices.showErrorMeassage(
+        e.toString(),
         );
       }
       return await Future.value(false);

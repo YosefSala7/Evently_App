@@ -53,11 +53,10 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     ];
     return Scaffold(
       body: SafeArea(
-        bottom: false,
         child: Padding(
           padding: const EdgeInsets.all(15.0),
           child: Column(
-            spacing: 20,
+            spacing: 15,
             children: [
               Directionality(
                 textDirection: .ltr,
@@ -126,7 +125,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             itemBuilder: (context, index) {
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: 15,
+                                spacing: 12,
                                 children: [
                                   onBoardingList[index].img.darkModeWidget(
                                     isDarkMode: settingsProvider.isDarkMode(),color: AppColors.darkMain
@@ -156,7 +155,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       ],
                     ),
                     Positioned(
-                      top: MediaQuery.heightOf(context) * 0.47,
+                      top: MediaQuery.heightOf(context) * 0.43,
                       child: CustomIndicator(selectedIndex: selectedIndex),
                     ),
                   ],

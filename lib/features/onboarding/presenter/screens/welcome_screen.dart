@@ -87,19 +87,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   Spacer(),
                   CustomSwitchButton(
                     onTap: () {
-                      settingsProvider.setTheme(AppTheme.lightTheme);
+                      settingsProvider.setTheme(ThemeMode.light);
                     },
                     isSelected:
-                        settingsProvider.themeMode == AppTheme.lightTheme,
+                        settingsProvider.themeMode == ThemeMode.light,
                     icon: Assets.icons.sun.image(),
                   ),
                   Gap(5),
                   CustomSwitchButton(
                     onTap: () {
-                      settingsProvider.setTheme(AppTheme.darkTheme);
+                      settingsProvider.setTheme(ThemeMode.dark);
                     },
                     isSelected:
-                        settingsProvider.themeMode == AppTheme.darkTheme,
+                        settingsProvider.themeMode == ThemeMode.dark,
                     icon: Assets.icons.moon.image(),
                   ),
                 ],

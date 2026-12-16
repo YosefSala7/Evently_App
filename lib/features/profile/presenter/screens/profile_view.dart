@@ -124,10 +124,10 @@ class ProfileView extends StatelessWidget {
                             onChanged: (value) {
                               isDark
                                   ? settingsProvider.setTheme(
-                                      AppTheme.lightTheme,
+                                      ThemeMode.light,
                                     )
                                   : settingsProvider.setTheme(
-                                      AppTheme.darkTheme,
+                                      ThemeMode.dark,
                                     );
                             },
                             activeThumbColor: AppColors.main(context),

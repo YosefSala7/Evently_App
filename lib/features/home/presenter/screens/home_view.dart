@@ -61,8 +61,8 @@ class _HomeViewState extends State<HomeView> {
                   Bounceable(
                     onTap: () {
                       settingsProvider.isDarkMode()
-                          ? settingsProvider.setTheme(AppTheme.lightTheme)
-                          : settingsProvider.setTheme(AppTheme.darkTheme);
+                          ? settingsProvider.setTheme(ThemeMode.light)
+                          : settingsProvider.setTheme(ThemeMode.dark);
                     },
                     child: settingsProvider.isDarkMode()
                         ? Assets.icons.moon.image(

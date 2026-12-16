@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class SettingsProvider extends ChangeNotifier {
   String languageCode = "en";
-  ThemeData themeMode = AppTheme.lightTheme;
+  ThemeMode themeMode = ThemeMode.light;
 
   Future<void> setLanguage(String newCode) async {
     if (newCode == languageCode) return;
@@ -13,7 +13,7 @@ class SettingsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setTheme(ThemeData newTheme) async {
+  Future<void> setTheme(ThemeMode newTheme) async {
     if (newTheme == themeMode) return;
     themeMode = newTheme;
     await SharedPrefsStorage.saveBool("isDarkMode", isDarkMode());
@@ -21,8 +21,9 @@ class SettingsProvider extends ChangeNotifier {
   }
 
   bool isDarkMode() {
-    return themeMode == AppTheme.darkTheme;
+    return themeMode == ThemeMode.dark;
   }
+
   bool isEnglish() {
     return languageCode == "en";
   }
@@ -35,6 +36,6 @@ class SettingsProvider extends ChangeNotifier {
 
   Future<void> loadTheme() async {
     bool isDarkMode = await SharedPrefsStorage.getBool("isDarkMode") ?? false;
-    setTheme(isDarkMode ? AppTheme.darkTheme : AppTheme.lightTheme);
+    setTheme(isDarkMode ? ThemeMode.dark : ThemeMode.light);
   }
 }
