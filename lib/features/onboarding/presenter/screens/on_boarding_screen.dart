@@ -14,6 +14,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';
 
+
+
+
+
+  //انا اللي كلمتك و عملت الابلكيشن كله
+
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
   static const String routeName = '/onBoarding';
