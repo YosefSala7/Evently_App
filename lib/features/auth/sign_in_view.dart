@@ -202,7 +202,7 @@ class SignInView extends StatelessWidget {
                         (value) {
                           if(value){
                             EasyLoading.dismiss();
-                            SnackBarSevices.showSuccessMeassage(AppLocalizations.of(context)!.logged_up_successfully);
+                            SnackBarSevices.showSuccessMeassage(AppLocalizations.of(context)!.logged_in_successfully);
                             Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
                           }else{
                             EasyLoading.dismiss();
