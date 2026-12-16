@@ -4,6 +4,7 @@ import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/theme/app_colors.dart';
 import 'package:evently/features/favorite/presenter/screens/favorite_view.dart';
 import 'package:evently/features/home/presenter/screens/home_view.dart';
+import 'package:evently/features/profile/presenter/screens/profile_view.dart';
 
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,7 @@ class _LayoutViewState extends State<LayoutView> {
   List<Widget> list = [
     HomeView(),
     FavoriteView(),
-    Center(child: Text("Profile")),
+    ProfileView(),
   ];
   int selectedIndex = 0;
   @override

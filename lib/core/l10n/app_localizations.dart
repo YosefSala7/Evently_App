@@ -283,6 +283,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sports'**
   String get sports;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @login_to_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Login to your account'**
+  String get login_to_account;
+
+  /// No description provided for @enter_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get enter_email;
+
+  /// No description provided for @enter_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enter_password;
+
+  /// No description provided for @enter_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enter_name;
+
+  /// No description provided for @confirm_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get confirm_password;
+
+  /// No description provided for @forgot_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgot_password;
+
+  /// No description provided for @sign_up.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get sign_up;
+
+  /// No description provided for @sign_up_toast.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged In Succefully'**
+  String get sign_up_toast;
+
+  /// No description provided for @invalid_google_signin.
+  ///
+  /// In en, this message translates to:
+  /// **'field to login'**
+  String get invalid_google_signin;
+
+  /// No description provided for @dont_have_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get dont_have_account;
+
+  /// No description provided for @already_have_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get already_have_account;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'Or'**
+  String get or;
+
+  /// No description provided for @create_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get create_account;
+
+  /// No description provided for @reset_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get reset_password;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @dark_mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get dark_mode;
+
+  /// No description provided for @choose_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Language'**
+  String get choose_language;
+
+  /// No description provided for @language_option.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language_option;
+
+  /// No description provided for @logout_success.
+  ///
+  /// In en, this message translates to:
+  /// **'logged out succefully'**
+  String get logout_success;
+
+  /// No description provided for @logout_error.
+  ///
+  /// In en, this message translates to:
+  /// **'couldn\'t log out, try again'**
+  String get logout_error;
+
+  /// No description provided for @logged_up_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged Up successfully'**
+  String get logged_up_successfully;
+
+  /// No description provided for @no_user_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No user found for that email.'**
+  String get no_user_found;
+
+  /// No description provided for @wrong_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password provided for that user.'**
+  String get wrong_password;
+
+  /// No description provided for @weak_password.
+  ///
+  /// In en, this message translates to:
+  /// **'The password provided is too weak.'**
+  String get weak_password;
+
+  /// No description provided for @email_already_in_use.
+  ///
+  /// In en, this message translates to:
+  /// **'The account already exists for that email.'**
+  String get email_already_in_use;
+
+  /// No description provided for @enter_valid_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enter_valid_email;
+
+  /// No description provided for @required_field.
+  ///
+  /// In en, this message translates to:
+  /// **'required field'**
+  String get required_field;
+
+  /// No description provided for @enter_strong_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Strong Password'**
+  String get enter_strong_password;
+
+  /// No description provided for @password_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Doesn\'t Match'**
+  String get password_mismatch;
+
+  /// No description provided for @title.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get title;
+
+  /// No description provided for @event_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Title'**
+  String get event_title;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @event_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Description....'**
+  String get event_description;
+
+  /// No description provided for @event_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date'**
+  String get event_date;
+
+  /// No description provided for @event_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Time'**
+  String get event_time;
+
+  /// No description provided for @choose_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get choose_date;
+
+  /// No description provided for @choose_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get choose_time;
+
+  /// No description provided for @add_event.
+  ///
+  /// In en, this message translates to:
+  /// **'Add event'**
+  String get add_event;
+
+  /// No description provided for @update_event.
+  ///
+  /// In en, this message translates to:
+  /// **'Update event'**
+  String get update_event;
+
+  /// No description provided for @edit_event.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get edit_event;
+
+  /// No description provided for @event_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Event details'**
+  String get event_details;
+
+  /// No description provided for @no_events_yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Events Yet'**
+  String get no_events_yet;
+
+  /// No description provided for @event_updated_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Updated Successfully'**
+  String get event_updated_successfully;
+
+  /// No description provided for @event_hasnt_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Hasn\'t Updated'**
+  String get event_hasnt_updated;
+
+  /// No description provided for @event_added_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Added Successfully'**
+  String get event_added_successfully;
+
+  /// No description provided for @event_hasnt_added.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Hasn\'t added'**
+  String get event_hasnt_added;
+
+  /// No description provided for @event_deleted_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Deleted Successfully'**
+  String get event_deleted_successfully;
+
+  /// No description provided for @event_error_try_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Happen, try again'**
+  String get event_error_try_again;
+
+  /// No description provided for @search_for_event.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for event'**
+  String get search_for_event;
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @field_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This Feild Required'**
+  String get field_required;
 }
 
 class _AppLocalizationsDelegate

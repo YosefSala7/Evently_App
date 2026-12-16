@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 abstract class FirebaseGoogleAuth {
-  static Future<bool> SignIn() async {
+  static Future<bool> signIn() async {
     try {
       final googleSignIn = GoogleSignIn.instance;
       googleSignIn.initialize(
@@ -16,6 +16,15 @@ abstract class FirebaseGoogleAuth {
       final userCredential = await FirebaseAuth.instance.signInWithCredential(
         credential,
       );
+      return await Future.value(true);
+    } catch (e) {
+      return await Future.value(false);
+    }
+  }
+
+  static Future<bool> signOut() async {
+    try {
+      await GoogleSignIn.instance.signOut();
       return await Future.value(true);
     } catch (e) {
       return await Future.value(false);

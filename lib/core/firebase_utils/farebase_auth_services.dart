@@ -47,4 +47,15 @@ abstract class FarebaseAuthServices {
       return await Future.value(false);
     }
   }
+
+
+
+    static Future<bool> signOut() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      return await Future.value(true);
+    } catch (e) {
+      return await Future.value(false);
+    }
+  }
 }
