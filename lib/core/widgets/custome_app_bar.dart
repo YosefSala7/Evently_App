@@ -16,28 +16,31 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
 
-    return AppBar(
-      actionsPadding: EdgeInsets.symmetric(horizontal: 16),
-      leadingWidth: 51,
-      systemOverlayStyle: settingsProvider.isDarkMode()
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
-      leading: Padding(
-        padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
-        child: AppArrowBack(
-          onTap: () {
-            Navigator.pop(context);
-          },
+    return Directionality(
+      textDirection: .ltr,
+      child: AppBar(
+        actionsPadding: EdgeInsets.symmetric(horizontal: 16),
+        leadingWidth: 51,
+        systemOverlayStyle: settingsProvider.isDarkMode()
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16, top: 10, bottom: 10),
+          child: AppArrowBack(
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
         ),
-      ),
-      title: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.w500,
-          color: AppColors.mainText(context),
+        title: Text(
+          title,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w500,
+            color: AppColors.mainText(context),
+          ),
         ),
+        actions: actions,
       ),
-      actions: actions,
     );
   }
 }
