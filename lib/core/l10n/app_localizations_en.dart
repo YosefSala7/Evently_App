@@ -105,4 +105,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sports => 'Sports';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get login_to_account => 'Login to your account';
+
+  @override
+  String get enter_email => 'Enter your email';
+
+  @override
+  String get enter_password => 'Enter your password';
+
+  @override
+  String get enter_name => 'Enter your name';
+
+  @override
+  String get confirm_password => 'Confirm your password';
+
+  @override
+  String get forgot_password => 'Forgot Password?';
+
+  @override
+  String get sign_up => 'Sign Up';
+
+  @override
+  String get sign_up_toast => 'Logged In Succefully';
+
+  @override
+  String get invalid_google_signin => 'field to login';
+
+  @override
+  String get dont_have_account => 'Don\'t have an account? ';
+
+  @override
+  String get already_have_account => 'Already have an account? ';
+
+  @override
+  String get or => 'Or';
+
+  @override
+  String get create_account => 'Create your account';
+
+  @override
+  String get reset_password => 'Reset password';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get dark_mode => 'Dark mode';
+
+  @override
+  String get choose_language => 'Choose Language';
+
+  @override
+  String get language_option => 'Language';
+
+  @override
+  String get logout_success => 'logged out succefully';
+
+  @override
+  String get logout_error => 'couldn\'t log out, try again';
+
+  @override
+  String get logged_up_successfully => 'Logged Up successfully';
+
+  @override
+  String get no_user_found => 'No user found for that email.';
+
+  @override
+  String get wrong_password => 'Wrong password provided for that user.';
+
+  @override
+  String get weak_password => 'The password provided is too weak.';
+
+  @override
+  String get email_already_in_use =>
+      'The account already exists for that email.';
+
+  @override
+  String get enter_valid_email => 'Enter a valid email';
+
+  @override
+  String get required_field => 'required field';
+
+  @override
+  String get enter_strong_password => 'Enter a Strong Password';
+
+  @override
+  String get password_mismatch => 'Password Doesn\'t Match';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get event_title => 'Event Title';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get event_description => 'Event Description....';
+
+  @override
+  String get event_date => 'Event Date';
+
+  @override
+  String get event_time => 'Event Time';
+
+  @override
+  String get choose_date => 'Choose date';
+
+  @override
+  String get choose_time => 'Choose time';
+
+  @override
+  String get add_event => 'Add event';
+
+  @override
+  String get update_event => 'Update event';
+
+  @override
+  String get edit_event => 'Edit event';
+
+  @override
+  String get event_details => 'Event details';
+
+  @override
+  String get no_events_yet => 'No Events Yet';
+
+  @override
+  String get event_updated_successfully => 'Event Updated Successfully';
+
+  @override
+  String get event_hasnt_updated => 'Event Hasn\'t Updated';
+
+  @override
+  String get event_added_successfully => 'Event Added Successfully';
+
+  @override
+  String get event_hasnt_added => 'Event Hasn\'t added';
+
+  @override
+  String get event_deleted_successfully => 'Event Deleted Successfully';
+
+  @override
+  String get event_error_try_again => 'Error Happen, try again';
+
+  @override
+  String get search_for_event => 'Search for event';
+
+  @override
+  String get user => 'User';
+
+  @override
+  String get field_required => 'This Feild Required';
 }

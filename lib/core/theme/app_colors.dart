@@ -31,36 +31,37 @@ abstract class AppColors {
 
   // Theme Based Colors
   static Color main(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkMain
       : lightMain;
 
   static Color mainText(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkMainText
       : lightMainText;
 
   static Color secText(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkSecText
       : lightSecText;
 
   static Color background(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkBackground
       : lightBackground;
 
   static Color inputs(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkInputs
       : lightInputs;
 
   static Color stroke(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkStroke
       : lightStroke;
+
   static Color navbarbackground(BuildContext context) =>
-      Provider.of<SettingsProvider>(context).isDarkMode()
+      Provider.of<SettingsProvider>(context, listen: false).isDarkMode()
       ? darkNavbarBackground
       : lightNavbarBackground;
 }

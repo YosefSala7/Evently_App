@@ -2,6 +2,7 @@ import 'package:evently/core/data/models/auth_request.dart';
 import 'package:evently/core/firebase_utils/farebase_auth_services.dart';
 import 'package:evently/core/firebase_utils/firebase_google_auth.dart';
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/services/toast_services.dart';
@@ -49,7 +50,7 @@ class SignInView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Login to your account',
+                        AppLocalizations.of(context)!.login_to_account,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       CustomTextField(
@@ -196,7 +197,7 @@ class SignInView extends StatelessWidget {
                     GoogleAppButton(
                       onTap: () async {
                         EasyLoading.show();
-                        await FirebaseGoogleAuth.SignIn().then(
+                        await FirebaseGoogleAuth.signIn().then(
                         (value) {
                           if(value){
                             EasyLoading.dismiss();
