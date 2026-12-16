@@ -55,7 +55,7 @@ class SignInView extends StatelessWidget {
                       ),
                       CustomTextField(
                         controller: emailController,
-                        hintText: 'Enter your email',
+                        hintText: AppLocalizations.of(context)!.enter_email,
                         prefixIcon: Assets.icons.sms.image(width: 24),
                         validator: (value) {
                           final emailRegExp = RegExp(
@@ -63,10 +63,10 @@ class SignInView extends StatelessWidget {
                           );
                           String data = value?.trim() ?? "";
                           if (data.isEmpty) {
-                            return "required field";
+                            return AppLocalizations.of(context)!.required_field;
                           }
                           if (!emailRegExp.hasMatch(data)) {
-                            return "Enter a valid email";
+                            return AppLocalizations.of(context)!.enter_valid_email;
                           }
                           return null;
                         },
@@ -77,14 +77,14 @@ class SignInView extends StatelessWidget {
                         children: [
                           CustomTextField(
                             controller: passwordController,
-                            hintText: 'Enter your password',
+                            hintText: AppLocalizations.of(context)!.enter_password,
                             prefixIcon: Assets.icons.lock.image(width: 24),
                             isObscure: true,
                             isPassword: true,
                             validator: (value) {
                               String data = value?.trim() ?? "";
                               if (data.isEmpty) {
-                                return "required field";
+                                return AppLocalizations.of(context)!.required_field;
                               }
 
                               return null;
@@ -98,7 +98,7 @@ class SignInView extends StatelessWidget {
                               );
                             },
                             child: Text(
-                              "Forget Password?",
+                              AppLocalizations.of(context)!.forgot_password,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
                                     color: AppColors.main(context),
@@ -136,14 +136,14 @@ class SignInView extends StatelessWidget {
                       });
                     }
                   },
-                  title: 'Login',
+                  title: AppLocalizations.of(context)!.login,
                 ),
                 Column(
                   spacing: 24,
                   children: [
                     RichText(
                       text: TextSpan(
-                        text: "Don't have an account? ",
+                        text: AppLocalizations.of(context)!.dont_have_account,
                         style: Theme.of(context).textTheme.bodyMedium,
                         children: [
                           WidgetSpan(
@@ -155,7 +155,7 @@ class SignInView extends StatelessWidget {
                                 );
                               },
                               child: Text(
-                                'Sign Up',
+                                AppLocalizations.of(context)!.sign_up,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
                                       color: AppColors.main(context),
@@ -181,7 +181,7 @@ class SignInView extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text(
-                            'Or',
+                            AppLocalizations.of(context)!.or,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(color: AppColors.main(context)),
                           ),
@@ -195,17 +195,18 @@ class SignInView extends StatelessWidget {
                       ],
                     ),
                     GoogleAppButton(
+                      title: AppLocalizations.of(context)!.login_with_google,
                       onTap: () async {
                         EasyLoading.show();
                         await FirebaseGoogleAuth.signIn().then(
                         (value) {
                           if(value){
                             EasyLoading.dismiss();
-                            SnackBarSevices.showSuccessMeassage("Logged In Succefully");
+                            SnackBarSevices.showSuccessMeassage(AppLocalizations.of(context)!.logged_up_successfully);
                             Navigator.pushReplacementNamed(context, AppRoutes.layoutRoute);
                           }else{
                             EasyLoading.dismiss();
-                            SnackBarSevices.showErrorMeassage("field to login");
+                            SnackBarSevices.showErrorMeassage(AppLocalizations.of(context)!.invalid_google_signin);
                           }
                         });
                       },

@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 
 class GoogleAppButton extends StatelessWidget {
-  GoogleAppButton({super.key,required this.onTap});
+  GoogleAppButton({super.key,required this.onTap,required this.title});
   Function()? onTap;
+  String title;
   @override
   Widget build(BuildContext context) {
     return Bounceable(
@@ -23,7 +24,7 @@ class GoogleAppButton extends StatelessWidget {
             Assets.icons.google.image(width: 24),
             const SizedBox(width: 8),
             Text(
-              'Login with Google',
+              title,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: AppColors.main(context),
                 fontWeight: FontWeight.w600,

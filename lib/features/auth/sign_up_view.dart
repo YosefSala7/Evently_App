@@ -1,6 +1,7 @@
 import 'package:evently/core/data/models/auth_request.dart';
 import 'package:evently/core/firebase_utils/farebase_auth_services.dart';
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/theme/app_colors.dart';
@@ -45,7 +46,7 @@ class SignUpView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Create your account',
+                        AppLocalizations.of(context)!.create_account,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       CustomTextField(
@@ -53,15 +54,15 @@ class SignUpView extends StatelessWidget {
                         validator: (value) {
                           String data = value?.trim() ?? "";
                           if (data.isEmpty) {
-                            return "required field";
+                            return AppLocalizations.of(context)!.required_field;
                           }
                         },
-                        hintText: 'Enter your name',
+                        hintText: AppLocalizations.of(context)!.enter_name,
                         prefixIcon: Assets.icons.sms.image(width: 24),
                       ),
                       CustomTextField(
                         controller: _emailController,
-                        hintText: 'Enter your email',
+                        hintText: AppLocalizations.of(context)!.enter_email,
                         prefixIcon: Assets.icons.sms.image(width: 24),
                         validator: (value) {
                           final emailRegExp = RegExp(
@@ -69,17 +70,17 @@ class SignUpView extends StatelessWidget {
                           );
                           String data = value?.trim() ?? "";
                           if (data.isEmpty) {
-                            return "required field";
+                            return AppLocalizations.of(context)!.required_field;
                           }
                           if (!emailRegExp.hasMatch(data)) {
-                            return "Enter a valid email";
+                            return AppLocalizations.of(context)!.enter_valid_email;
                           }
                           return null;
                         },
                       ),
                       CustomTextField(
                         controller: _passwordController,
-                        hintText: 'Enter your password',
+                        hintText: AppLocalizations.of(context)!.enter_password,
                         prefixIcon: Assets.icons.lock.image(width: 24),
                         isObscure: true,
                         isPassword: true,
@@ -87,27 +88,27 @@ class SignUpView extends StatelessWidget {
                           final passwordRegExp = RegExp(r"\d\w\W");
                           String data = value?.trim() ?? "";
                           if (data.isEmpty) {
-                            return "required field";
+                            return AppLocalizations.of(context)!.required_field;
                           }
                           if (!passwordRegExp.hasMatch(data)) {
-                            return "Enter a Strong Password";
+                            return AppLocalizations.of(context)!.weak_password;
                           }
                           return null;
                         },
                       ),
                       CustomTextField(
                         controller: _confirmPasswordController,
-                        hintText: 'Confirm your password',
+                        hintText: AppLocalizations.of(context)!.confirm_password,
                         prefixIcon: Assets.icons.lock.image(width: 24),
                         isObscure: true,
                         isPassword: true,
                         validator: (value) {
                           String data = value?.trim() ?? "";
                           if (data.isEmpty) {
-                            return "required field";
+                            return AppLocalizations.of(context)!.required_field;
                           }
                           if (data != _passwordController.text) {
-                            return "Password Doesn't Match";
+                            return AppLocalizations.of(context)!.password_mismatch;
                           }
                           return null;
                         },
@@ -138,14 +139,14 @@ class SignUpView extends StatelessWidget {
                       });
                     }
                   },
-                  title: 'Sign up',
+                  title: AppLocalizations.of(context)!.sign_up,
                 ),
                 Column(
                   spacing: 24,
                   children: [
                     RichText(
                       text: TextSpan(
-                        text: "Already have an account? ",
+                        text: AppLocalizations.of(context)!.already_have_account,
                         style: Theme.of(context).textTheme.bodyMedium,
                         children: [
                           WidgetSpan(
@@ -157,7 +158,7 @@ class SignUpView extends StatelessWidget {
                                 );
                               },
                               child: Text(
-                                'Login',
+                                AppLocalizations.of(context)!.login,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
                                       color: AppColors.main(context),
@@ -183,7 +184,7 @@ class SignUpView extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text(
-                            'Or',
+                            AppLocalizations.of(context)!.or,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(color: AppColors.main(context)),
                           ),
@@ -196,7 +197,10 @@ class SignUpView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    GoogleAppButton(onTap: () {}),
+                    GoogleAppButton(
+                      onTap: () {},
+                      title: AppLocalizations.of(context)!.sign_up_with_google,
+                    ),
                   ],
                 ),
               ],

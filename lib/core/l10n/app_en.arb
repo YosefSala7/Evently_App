@@ -52,7 +52,7 @@
   "language_option": "Language",
   "logout_success": "logged out succefully",
   "logout_error": "couldn't log out, try again",
-  "logged_up_successfully": "Logged Up successfully",
+  "logged_in_successfully": "Logged In successfully",
   "no_user_found": "No user found for that email.",
   "wrong_password": "Wrong password provided for that user.",
   "weak_password": "The password provided is too weak.",
@@ -82,5 +82,7 @@
   "event_error_try_again": "Error Happen, try again",
   "search_for_event": "Search for event",
   "user": "User",
-  "field_required": "This Feild Required"
+  "field_required": "This Feild Required",
+  "login_with_google": "Login with Google",
+  "sign_up_with_google": "Sign Up with Google"
 }

@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:evently/core/firebase_utils/farebase_auth_services.dart';
 import 'package:evently/core/firebase_utils/firebase_google_auth.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/services/toast_services.dart';
@@ -22,7 +23,7 @@ class ProfileView extends StatelessWidget {
     final user = FirebaseAuth.instance.currentUser;
 
     final email = user?.email ?? '';
-    final name = user?.displayName ?? 'User';
+    final name = user?.displayName ?? AppLocalizations.of(context)!.user;
 
     return Scaffold(
       body: SafeArea(
@@ -37,10 +38,9 @@ class ProfileView extends StatelessWidget {
                   width: 100,
                   height: 100,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF0E3A99),
                     shape: BoxShape.circle,
                   ),
-                  clipBehavior: Clip.antiAlias,
+                  clipBehavior: Clip.hardEdge,
                   alignment: Alignment.center,
                   child: CachedNetworkImage(
                     imageUrl: user?.photoURL ?? "",
@@ -114,7 +114,7 @@ class ProfileView extends StatelessWidget {
                       child: Row(
                         children: [
                           Text(
-                            'Dark mode',
+                            AppLocalizations.of(context)!.dark_mode,
                             style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(color: AppColors.mainText(context)),
                           ),
@@ -166,7 +166,7 @@ class ProfileView extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Choose Language',
+                                      AppLocalizations.of(context)!.choose_language,
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleLarge
@@ -196,7 +196,7 @@ class ProfileView extends StatelessWidget {
                                           settingsProvider.setLanguage('en');
                                         },
                                         child: Text(
-                                          'English',
+                                          AppLocalizations.of(context)!.english,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyLarge
@@ -231,7 +231,7 @@ class ProfileView extends StatelessWidget {
                                           settingsProvider.setLanguage('ar');
                                         },
                                         child: Text(
-                                          'Arabic',
+                                          AppLocalizations.of(context)!.arabic,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyLarge
@@ -265,7 +265,7 @@ class ProfileView extends StatelessWidget {
                         child: Row(
                           children: [
                             Text(
-                              'Language',
+                              AppLocalizations.of(context)!.language,
                               style: Theme.of(context).textTheme.bodyLarge
                                   ?.copyWith(
                                     color: AppColors.mainText(context),
@@ -302,12 +302,12 @@ class ProfileView extends StatelessWidget {
                               if (value) {
                                 EasyLoading.dismiss();
                                 SnackBarSevices.showSuccessMeassage(
-                                  "logged out succefully",
+                                  AppLocalizations.of(context)!.logout_success,
                                 );
                               } else {
                                 EasyLoading.dismiss();
                                 SnackBarSevices.showErrorMeassage(
-                                  "couldn't log out, try again",
+                                  AppLocalizations.of(context)!.logout_error,
                                 );
                               }
                             });
@@ -317,12 +317,12 @@ class ProfileView extends StatelessWidget {
                               if (value) {
                                 EasyLoading.dismiss();
                                 SnackBarSevices.showSuccessMeassage(
-                                  "logged out succefully",
+                                  AppLocalizations.of(context)!.logout_success,
                                 );
                               } else {
                                 EasyLoading.dismiss();
                                 SnackBarSevices.showErrorMeassage(
-                                  "couldn't log out, try again",
+                                  AppLocalizations.of(context)!.logout_error,
                                 );
                               }
                             });
@@ -345,7 +345,7 @@ class ProfileView extends StatelessWidget {
                           child: Row(
                             children: [
                               Text(
-                                'Logout',
+                                AppLocalizations.of(context)!.logout,
                                 style: Theme.of(context).textTheme.bodyLarge
                                     ?.copyWith(
                                       color: AppColors.mainText(context),

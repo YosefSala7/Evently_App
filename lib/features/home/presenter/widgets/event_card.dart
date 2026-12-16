@@ -61,7 +61,7 @@ class _EventCardState extends State<EventCard> {
                     border: Border.all(color: AppColors.stroke(context)),
                   ),
                   child: Text(
-                    DateFormat('d MMM', 'en').format(widget.event.date),
+                    DateFormat('d MMM', Localizations.localeOf(context).languageCode).format(widget.event.date),
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AppColors.main(context),
                       fontWeight: .w600,

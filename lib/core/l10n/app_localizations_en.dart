@@ -170,7 +170,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout_error => 'couldn\'t log out, try again';
 
   @override
-  String get logged_up_successfully => 'Logged Up successfully';
+  String get logged_in_successfully => 'Logged In successfully';
 
   @override
   String get no_user_found => 'No user found for that email.';
@@ -262,4 +262,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get field_required => 'This Feild Required';
+
+  @override
+  String get login_with_google => 'Login with Google';
+
+  @override
+  String get sign_up_with_google => 'Sign Up with Google';
 }

@@ -52,7 +52,7 @@
   "language_option": "اللغة",
   "logout_success": "تم تسجيل الخروج بنجاح",
   "logout_error": "تعذر تسجيل الخروج، حاول مرة أخرى",
-  "logged_up_successfully": "تم إنشاء الحساب بنجاح",
+  "logged_in_successfully": "تم تسجيل الدخول بنجاح",
   "no_user_found": "لم يتم العثور على مستخدم بهذا البريد الإلكتروني.",
   "wrong_password": "كلمة المرور غير صحيحة لهذا المستخدم.",
   "weak_password": "كلمة المرور المدخلة ضعيفة جداً.",
@@ -82,5 +82,7 @@
   "event_error_try_again": "حدث خطأ، حاول مرة أخرى",
   "search_for_event": "ابحث عن فعالية",
   "user": "مستخدم",
-  "field_required": "هذا الحقل مطلوب"
+  "field_required": "هذا الحقل مطلوب",
+  "login_with_google": "تسجيل الدخول باستخدام جوجل",
+  "sign_up_with_google": "إنشاء حساب باستخدام جوجل"
 }

@@ -1,6 +1,7 @@
 import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/widgets/app_text_field.dart';
 import 'package:evently/features/home/presenter/widgets/event_card.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class _FavoriteViewState extends State<FavoriteView> {
             spacing: 16,
             children: [
               CustomTextField(
-                hintText: "Search for event",
+                hintText: AppLocalizations.of(context)!.search_for_event,
                 prefixIcon: Assets.icons.search.image(width: 24),
                 onChanged: (value) {
                   setState(() {
@@ -53,7 +54,7 @@ class _FavoriteViewState extends State<FavoriteView> {
                   }
 
                   if (eventsList.isEmpty) {
-                    return Text("No Events Yet");
+                    return Text(AppLocalizations.of(context)!.no_events_yet);
                   }
                   return Expanded(
                     child: ListView.separated(

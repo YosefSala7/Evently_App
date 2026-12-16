@@ -2,6 +2,7 @@ import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/services/toast_services.dart';
 import 'package:evently/core/theme/app_colors.dart';
@@ -52,7 +53,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
   Widget build(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(context);
     return Scaffold(
-      appBar: CustomAppBar(title: "Edit event"),
+      appBar: CustomAppBar(title: AppLocalizations.of(context)!.edit_event),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(
@@ -116,7 +117,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
                         spacing: 8,
                         children: [
                           Text(
-                            "Title",
+                            AppLocalizations.of(context)!.title,
                             style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(
                                   color: AppColors.mainText(context),
@@ -124,12 +125,12 @@ class _AddEventScreenState extends State<EditEventScreen> {
                                 ),
                           ),
                           CustomTextField(
-                            hintText: "Event Title",
+                            hintText: AppLocalizations.of(context)!.event_title,
                             controller: titleController,
                             validator: (value) {
                               String content = value?.trim() ?? "";
                               if (content.isEmpty) {
-                                return "This Feild Required";
+                                return AppLocalizations.of(context)!.required_field;
                               }
                               return null;
                             },
@@ -144,7 +145,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
                         spacing: 8,
                         children: [
                           Text(
-                            "Description ",
+                            AppLocalizations.of(context)!.description,
                             style: Theme.of(context).textTheme.bodyLarge
                                 ?.copyWith(
                                   color: AppColors.mainText(context),
@@ -156,11 +157,11 @@ class _AddEventScreenState extends State<EditEventScreen> {
                             validator: (value) {
                               String content = value?.trim() ?? "";
                               if (content.isEmpty) {
-                                return "This Feild Required";
+                                return AppLocalizations.of(context)!.required_field;
                               }
                               return null;
                             },
-                            hintText: "Event Description....",
+                            hintText: AppLocalizations.of(context)!.event_description,
                             maxLines: 5,
                           ),
                         ],
@@ -180,7 +181,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
                       color: AppColors.main(context),
                     ),
                     Text(
-                      "Event Date",
+                      AppLocalizations.of(context)!.event_date,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.mainText(context),
                         fontWeight: .w600,
@@ -214,7 +215,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
                       color: AppColors.main(context),
                     ),
                     Text(
-                      "Event Time",
+                      AppLocalizations.of(context)!.event_time,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.mainText(context),
                         fontWeight: .w600,
@@ -240,7 +241,7 @@ class _AddEventScreenState extends State<EditEventScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: AppElevatedButton(
-                  title: "Update event",
+                  title: AppLocalizations.of(context)!.update_event,
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
                       EasyLoading.show();
@@ -254,12 +255,12 @@ class _AddEventScreenState extends State<EditEventScreen> {
                         if (value) {
                           EasyLoading.dismiss();
                           SnackBarSevices.showSuccessMeassage(
-                            "Event Updated Successfully",
+                          AppLocalizations.of(context)!.event_updated_successfully,
                           );
                         } else {
                           EasyLoading.dismiss();
                           SnackBarSevices.showErrorMeassage(
-                            "Event Hasn's Updated",
+                            AppLocalizations.of(context)!.event_hasnt_updated,
                           );
                         }
                       });

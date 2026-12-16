@@ -170,7 +170,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout_error => 'تعذر تسجيل الخروج، حاول مرة أخرى';
 
   @override
-  String get logged_up_successfully => 'تم إنشاء الحساب بنجاح';
+  String get logged_in_successfully => 'تم تسجيل الدخول بنجاح';
 
   @override
   String get no_user_found =>
@@ -263,4 +263,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get field_required => 'هذا الحقل مطلوب';
+
+  @override
+  String get login_with_google => 'تسجيل الدخول باستخدام جوجل';
+
+  @override
+  String get sign_up_with_google => 'إنشاء حساب باستخدام جوجل';
 }

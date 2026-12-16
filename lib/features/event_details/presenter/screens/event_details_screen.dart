@@ -2,6 +2,7 @@ import 'package:evently/core/data/models/category_model.dart';
 import 'package:evently/core/data/models/event_model.dart';
 import 'package:evently/core/firebase_utils/firestore_utils.dart';
 import 'package:evently/core/gen/assets.gen.dart';
+import 'package:evently/core/l10n/app_localizations.dart';
 import 'package:evently/core/provider/settings_provider.dart';
 import 'package:evently/core/routes/app_routes.dart';
 import 'package:evently/core/services/toast_services.dart';
@@ -23,14 +24,18 @@ class EventDetailsScreen extends StatelessWidget {
     SettingsProvider settingsProvider = Provider.of<SettingsProvider>(context);
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Event details",
+        title: AppLocalizations.of(context)!.event_details,
         actions: [
           AppIconButton(
             icon: Assets.icons.editIcon.path,
             iconColor: AppColors.main(context),
             iconSize: 24,
             onTap: () {
-              Navigator.pushNamed(context, AppRoutes.editEvent,arguments: event);
+              Navigator.pushNamed(
+                context,
+                AppRoutes.editEvent,
+                arguments: event,
+              );
             },
           ),
           SizedBox(width: 8),
@@ -42,11 +47,13 @@ class EventDetailsScreen extends StatelessWidget {
               await FireStoreServices.deleteEvent(event).then((value) {
                 if (value) {
                   SnackBarSevices.showSuccessMeassage(
-                    "Event Deleted Successfully",
+                    AppLocalizations.of(context)!.event_deleted_successfully,
                   );
                   Navigator.pop(context);
                 } else {
-                  SnackBarSevices.showErrorMeassage("Error Happen, try again");
+                  SnackBarSevices.showErrorMeassage(
+                    AppLocalizations.of(context)!.event_error_try_again,
+                  );
                 }
               });
               EasyLoading.dismiss();
@@ -110,14 +117,14 @@ class EventDetailsScreen extends StatelessWidget {
                     crossAxisAlignment: .start,
                     children: [
                       Text(
-                        DateFormat("d MMMM").format(event.date),
+                        DateFormat("d MMMM",Localizations.localeOf(context).languageCode).format(event.date),
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.w500,
                           color: AppColors.mainText(context),
                         ),
                       ),
                       Text(
-                        timeOfDayToString(event.time),
+                        event.time.format(context),
                         style: Theme.of(context).textTheme.bodyLarge
                             ?.copyWith(fontWeight: FontWeight.w500),
                       ),
@@ -131,7 +138,7 @@ class EventDetailsScreen extends StatelessWidget {
               crossAxisAlignment: .start,
               children: [
                 Text(
-                  "Description",
+                  AppLocalizations.of(context)!.description,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AppColors.mainText(context),

@@ -147,7 +147,7 @@ class _HomeViewState extends State<HomeView> {
                   categoryID: categories[selectedCategoryIndex].id,
                 );
                 if(eventsList.isEmpty){
-                  return Text("No Events Yet");
+                  return Text(AppLocalizations.of(context)!.no_events_yet);
                 }
                 return Expanded(
                   child: ListView.separated(
@@ -163,6 +163,7 @@ class _HomeViewState extends State<HomeView> {
                 );
               },
             ),
+            
           ],
         ),
       ),

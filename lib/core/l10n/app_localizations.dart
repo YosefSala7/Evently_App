@@ -410,11 +410,11 @@ abstract class AppLocalizations {
   /// **'couldn\'t log out, try again'**
   String get logout_error;
 
-  /// No description provided for @logged_up_successfully.
+  /// No description provided for @logged_in_successfully.
   ///
   /// In en, this message translates to:
-  /// **'Logged Up successfully'**
-  String get logged_up_successfully;
+  /// **'Logged In successfully'**
+  String get logged_in_successfully;
 
   /// No description provided for @no_user_found.
   ///
@@ -595,6 +595,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This Feild Required'**
   String get field_required;
+
+  /// No description provided for @login_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Login with Google'**
+  String get login_with_google;
+
+  /// No description provided for @sign_up_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up with Google'**
+  String get sign_up_with_google;
 }
 
 class _AppLocalizationsDelegate
