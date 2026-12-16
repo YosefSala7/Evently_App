@@ -8,7 +8,7 @@ import 'package:evently/features/event_details/presenter/screens/event_details_s
 import 'package:evently/features/layout/layout_view.dart';
 import 'package:evently/features/on_boarding_view/presenter/screens/on_boarding_screen.dart';
 import 'package:evently/features/on_boarding_view/presenter/screens/welcome_screen.dart';
-import 'package:evently/features/splash_view/presenter/splash_screen.dart';
+import 'package:evently/features/splash/presenter/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
