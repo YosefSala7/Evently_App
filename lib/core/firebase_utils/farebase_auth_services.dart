@@ -40,10 +40,8 @@ abstract class FarebaseAuthServices {
         SnackBarSevices.showErrorMeassage(
           'The account already exists for that email.',
         );
-      }else{
-        SnackBarSevices.showErrorMeassage(
-        e.toString(),
-        );
+      } else {
+        SnackBarSevices.showErrorMeassage(e.toString());
       }
       return await Future.value(false);
     } catch (e) {
@@ -52,9 +50,7 @@ abstract class FarebaseAuthServices {
     }
   }
 
-
-
-    static Future<bool> signOut() async {
+  static Future<bool> signOut() async {
     try {
       await FirebaseAuth.instance.signOut();
       return await Future.value(true);
